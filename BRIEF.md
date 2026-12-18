@@ -51,11 +51,11 @@ Each hour follows a pattern, as on real radio. A first try:
 | :15 | A feature: Atari 2600 history or a fact |
 | | Song, host link, song |
 | :30 | Station ID, a game spotlight, that game's song |
-| | Two songs |
+| | Song, an ad break, song |
 | :45 | A caller, then a song |
-| | Host link, song to the top of the hour |
+| | Host link, an ad break, song to the top of the hour |
 
-Liquidsoap should keep a few rules: no song twice within two hours, no clip twice within a day, a time check that matches the clock, and the song a host names is the song that plays next.
+An ad break is one parody ad, so about two an hour (see Ads below). Liquidsoap should keep a few rules: no song twice within two hours, no clip twice within a day, a time check that matches the clock, and the song a host names is the song that plays next.
 
 ### Shows
 
@@ -65,8 +65,9 @@ Four shows, each with its own host, voice and manner (decided 2026-12-18; the ti
 - **Afternoon (12–6pm):** the game spotlights and the stories behind the songs.
 - **Cartridge Classics (6–9pm):** the [Cartridge Classics](../cartridge-classics/BRIEF.md) songs, free tributes to the classic 2600 games, with the host telling each game's story around its song. For a riddle song, the host gives the answer after it ("That one was about…").
 - **Late night (9pm–2am):** slower, the Deep Six songs, longer history pieces.
+- **Test Pattern (2–6am):** no host. Songs, station IDs and now and then a calm time check. It is named after the test card a TV channel showed once it had closed down for the night, which fits a station named after the TV's switch box.
 
-The hours between are songs and station IDs with no host. The other shows also play a classic now and then among Michael's games, so the two sets of songs blend.
+So the station runs all day and night. The other hours between shows (10am to noon) are songs and station IDs with no host. The other shows also play a classic now and then among Michael's games, so the two sets of songs blend.
 
 Cartridge Classics has no released songs yet. The station is built so that a second song source can be added when they come, and the show starts when there are enough of them to fill it.
 
@@ -80,11 +81,15 @@ Show times are in Perth time (AWST), and the page says so.
 - **The songs:** how they are made, from Third Voice's making-of.
 - **Callers:** made-up listeners with a question, a memory or a request. They are fictional, and nothing pretends otherwise.
 - **Station IDs and jingles:** short sung IDs made with Canturía.
+- **Ads:** parody ads, in the style of 1980s FM radio, for businesses that exist only inside the RetroVerse games: the general store in Last Spur, the courier firm in Dot & Dash, a town council in County Seat, the arcade in Keepers, and the like. Jingles, a cheerful voice, and fast small print at the end ("available at all good trading posts"). They sell nothing real.
+
+The hosts know what they are, and now and then they say so: they can joke about never needing a coffee break, or about being "recorded last Tuesday, live for you now". Breaking the fourth wall like this is part of how the station is open about being made with AI.
 
 Rules for the talk:
 
 - No made-up calls from real people, and no invented quotes from real people. Talk *about* the people who made 2600 games is fine; speaking *as* them is not.
-- No ads and nothing for sale. The songs' license is non-commercial.
+- No real ads and nothing for sale. The songs' license is non-commercial. Parody ads are only for made-up businesses from the games' worlds: no real company, brand, shop or product, not even as a joke, and no prices for anything a listener could buy.
+- A host never claims to be a real person.
 - 35 songs are about two hours of music, so a song returns every two to three hours. A few hundred clips between them keep it from feeling like a loop.
 
 ## Where things come from
@@ -103,9 +108,10 @@ The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles an
 1. **Addresses.** The landing page is at `switchbox-radio.retroverse.studio` (GitHub Pages). The stream is at `radio.retroverse.studio`, served from the VPS, with DNS only in Cloudflare.
 2. **The VPS.** Michael's Ubuntu VPS, which already runs many services in Docker. It has room to spare. Caddy, in its own container, sits in front of the other services and gets certificates through Cloudflare DNS. The monthly transfer allowance is not yet checked.
 3. **Install.** Liquidsoap and Icecast in Docker, the same way as everything else on the VPS. A `docker-compose.yml` in the repo holds both. Icecast joins Caddy's network, and Caddy gets a `radio.retroverse.studio` block that passes the stream through without buffering (`flush_interval -1`). The station's settings and script stay in git; passwords go in an `.env` file that is not committed. AzuraCast is not used.
-4. **Shows.** Four, each with its own host: Breakfast, Afternoon, Cartridge Classics and Late night (see Shows above). The hosts' names, voices and manners are still to be chosen, once the Voicebox voices are known.
+4. **Shows.** Four with a host: Breakfast, Afternoon, Cartridge Classics and Late night. Test Pattern (2–6am) has no host, so the station runs 24 hours (see Shows above). The hosts' names, voices and manners are still to be chosen, once the Voicebox voices are known.
 5. **Format.** MP3 at 128 kbps, one stream.
-6. **AI on air.** One station ID in the rotation says, in a sentence, that the station is made with generative AI models, and points to the landing page.
+6. **AI on air.** One station ID in the rotation says, in a sentence, that the station is made with generative AI models, and points to the landing page. The hosts also break the fourth wall now and then, in fun.
+8. **Parody ads.** About two an hour, for made-up businesses inside the RetroVerse games, never real ones.
 7. **Hearing clips.** A local listening page, batch by batch: each clip with its script and the sources for its facts. Michael plays each clip and marks it pass or redo. Every 2600 fact is checked before the clip is voiced. Only passed clips go to the VPS.
 
 ## First steps
