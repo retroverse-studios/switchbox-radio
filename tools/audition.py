@@ -1,7 +1,8 @@
 """Voice the same two radio links in several Kokoro voices, to choose the hosts.
 
 Writes WAVs and a listening page to clips/auditions/ (not in git).
-Uses one Voicebox profile, "Radio — Audition", pointed at each voice in turn.
+Makes one Voicebox profile per voice, "Radio — Audition <voice>". Delete them
+once the hosts are chosen: `python3 tools/audition.py --clean`.
 
     python3 tools/audition.py              # the twelve suggested voices
     python3 tools/audition.py bf_emma ...  # only these
@@ -60,10 +61,16 @@ div {{ display: flex; align-items: center; gap: .8rem; }} span {{ width: 6rem; }
 
 
 def main():
+    if sys.argv[1:] == ["--clean"]:
+        for p in voicebox.profiles():
+            if p.get("name", "").startswith(voicebox.PROFILE_PREFIX + "Audition"):
+                with voicebox._request("DELETE", f"/profiles/{p['id']}"):
+                    print("deleted", p["name"])
+        return
     wanted = sys.argv[1:] or list(VOICES)
     done = []
     for voice in wanted:
-        profile_id = voicebox.ensure_profile("Audition", voice)
+        profile_id = voicebox.ensure_profile(f"Audition {voice}", voice)
         for key, text in LINES.items():
             out = OUT / f"{voice}-{key}.wav"
             print(f"{voice} {key} …", flush=True)

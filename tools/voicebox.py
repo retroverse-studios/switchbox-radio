@@ -69,11 +69,13 @@ def ensure_profile(name, voice_id):
     full = PROFILE_PREFIX + name
     for p in profiles():
         if p.get("name") == full:
+            # The server keeps a profile's voice when it is updated, so a
+            # profile whose voice differs cannot be reused.
             if p.get("preset_voice_id") != voice_id:
-                send_json("PUT", f"/profiles/{p['id']}", {
-                    "name": full, "voice_type": "preset", "language": "en",
-                    "preset_engine": "kokoro", "preset_voice_id": voice_id,
-                })
+                raise SystemExit(
+                    f"Profile {full!r} has voice {p.get('preset_voice_id')}, not {voice_id}. "
+                    "Use another name, or delete that profile in Voicebox first."
+                )
             return p["id"]
     made = send_json("POST", "/profiles", {
         "name": full, "voice_type": "preset", "language": "en",
