@@ -59,13 +59,18 @@ Liquidsoap should keep a few rules: no song twice within two hours, no clip twic
 
 ### Shows
 
-Different hosts at different times of day, each with a voice and a manner. A first idea:
+Four shows, each with its own host, voice and manner (decided 2026-12-18; the times are a first try):
 
-- **Breakfast:** bright, time checks, short facts.
-- **Afternoon:** the game spotlights and the stories behind the songs.
-- **Late night:** slower, the Deep Six songs, longer history pieces.
+- **Breakfast (6–10am):** bright, time checks, short facts.
+- **Afternoon (12–6pm):** the game spotlights and the stories behind the songs.
+- **Cartridge Classics (6–9pm):** the [Cartridge Classics](../cartridge-classics/BRIEF.md) songs, free tributes to the classic 2600 games, with the host telling each game's story around its song. For a riddle song, the host gives the answer after it ("That one was about…").
+- **Late night (9pm–2am):** slower, the Deep Six songs, longer history pieces.
 
-Show times are in one time zone (Perth, AWST, unless Michael says otherwise), and the page says which.
+The hours between are songs and station IDs with no host. The other shows also play a classic now and then among Michael's games, so the two sets of songs blend.
+
+Cartridge Classics has no released songs yet. The station is built so that a second song source can be added when they come, and the show starts when there are enough of them to fill it.
+
+Show times are in Perth time (AWST), and the page says so.
 
 ### What the hosts talk about
 
@@ -85,26 +90,26 @@ Rules for the talk:
 ## Where things come from
 
 - **Songs:** only those Third Voice has released (stage "on game page" or "in album" in `third-voice/songs.json`), at their latest version. A sync step fetches them from the Third Voice site, so a new song or version reaches the station without a copy kept here.
+- **Classic songs:** later, the released [Cartridge Classics](../cartridge-classics/BRIEF.md) songs, synced the same way from that project's site, with each song's riddle answer for the host to give.
 - **Voices:** Michael's Voicebox server. The next session needs to find how to call it: its address, its API and the voices it has. Keep the address out of public files, as Third Voice does with its music server.
 - **Jingles:** Canturía, as for the songs.
 
 ## Saying how AI was used
 
-The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles and the songs are made with generative AI models: `AI-USE.md` says which part is which, the README links it, and the landing page has a short section that links its own page. Whether a station ID ever says it on air is Michael's choice (open question 6).
+The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles and the songs are made with generative AI models: `AI-USE.md` says which part is which, the README links it, and the landing page has a short section that links its own page. One station ID also says it on air (decision 6).
 
-## Open questions
+## Decisions (2026-12-18)
 
-1. The stream's address, and the landing page's: for example `switchbox-radio.retroverse.studio` for the page and `stream.` or `radio.retroverse.studio` for the stream.
-2. The VPS: what it is, how much memory and monthly transfer it has, and whether anything else runs on it. Liquidsoap and Icecast are light, but Liquidsoap wants about 512 MB.
-3. Install with Docker, or plainly? AzuraCast bundles Icecast, Liquidsoap and a web admin in Docker. It is easier to start, heavier, and keeps less of the station in git. Plain Liquidsoap and Icecast keep everything in the repository.
-4. How many shows, their times and their hosts.
-5. MP3 at 96 or 128 kbps (works everywhere), or Opus as well.
-6. Should the hosts mention on air that the station is made with AI?
-7. How to hear and pass clips before they go on air. Michael picks songs by ear; a few hundred clips need a quicker way, such as a listening page by batch, with a check of each script's facts first.
+1. **Addresses.** The landing page is at `switchbox-radio.retroverse.studio` (GitHub Pages). The stream is at `radio.retroverse.studio`, served from the VPS, with DNS only in Cloudflare.
+2. **The VPS.** Michael's Ubuntu VPS, which already runs many services in Docker. It has room to spare. Caddy, in its own container, sits in front of the other services and gets certificates through Cloudflare DNS. The monthly transfer allowance is not yet checked.
+3. **Install.** Liquidsoap and Icecast in Docker, the same way as everything else on the VPS. A `docker-compose.yml` in the repo holds both. Icecast joins Caddy's network, and Caddy gets a `radio.retroverse.studio` block that passes the stream through without buffering (`flush_interval -1`). The station's settings and script stay in git; passwords go in an `.env` file that is not committed. AzuraCast is not used.
+4. **Shows.** Four, each with its own host: Breakfast, Afternoon, Cartridge Classics and Late night (see Shows above). The hosts' names, voices and manners are still to be chosen, once the Voicebox voices are known.
+5. **Format.** MP3 at 128 kbps, one stream.
+6. **AI on air.** One station ID in the rotation says, in a sentence, that the station is made with generative AI models, and points to the landing page.
+7. **Hearing clips.** A local listening page, batch by batch: each clip with its script and the sources for its facts. Michael plays each clip and marks it pass or redo. Every 2600 fact is checked before the clip is voiced. Only passed clips go to the VPS.
 
 ## First steps
 
-1. Settle the open questions with Michael.
-2. Find the Voicebox server's API, and make a handful of test clips in two or three voices.
-3. Write the Liquidsoap script for one show with the four released songs and those clips, and run it on this Mac with a local Icecast.
-4. Then the VPS, the stream address, the landing page, and the clip library.
+1. Find the Voicebox server's API, and make a handful of test clips in two or three voices.
+2. Write the Liquidsoap script for one show with the four released songs and those clips, and run it on this Mac with a local Icecast.
+3. Then the VPS, the stream address, the landing page, and the clip library.

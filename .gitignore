@@ -5,3 +5,6 @@ journal-raw/
 # made clips and mixes; the scripts that make them are kept
 clips/
 media/
+
+# passwords for Icecast and Liquidsoap
+.env
