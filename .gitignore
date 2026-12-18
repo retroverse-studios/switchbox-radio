@@ -1,0 +1,7 @@
+.DS_Store
+._*
+__pycache__/
+journal-raw/
+# made clips and mixes; the scripts that make them are kept
+clips/
+media/
