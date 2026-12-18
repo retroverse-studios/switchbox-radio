@@ -1,16 +1,18 @@
 # How AI is used to make Switchbox Radio
 
-The station is at the brief stage. This file grows as the work does.
+The station is being planned and its first tools are written. This file grows as the work does.
 
 ## What generative AI models did
 
 - **Brief and documents:** wrote `BRIEF.md`, this file, the README and the journal, from conversations with Michael Borck.
+- **Code:** wrote the tools in `tools/`: a client for the Voicebox speech server and a script that voices test lines in several voices.
+- **Voices:** the hosts are spoken by a generative AI text-to-speech model, run on Michael's own Voicebox server. So far only test lines have been voiced, for choosing the hosts.
 
-Planned, and to be described here as each starts: the scripts the hosts read, the hosts' voices, the jingles, the code that runs the station, and the landing page. The songs are made by Third Voice, whose [statement](https://third-voice.retroverse.studio/ai-use.html) says how.
+Planned, and to be described here as each starts: the scripts the hosts read, the jingles, the station's Liquidsoap script, and the landing page. The songs are made by Third Voice, whose [statement](https://third-voice.retroverse.studio/ai-use.html) says how.
 
 ## What Michael did
 
-Had the idea and chose the name. The brief records his decisions so far; its open questions are his to settle.
+Had the idea and chose the name. Settled the brief's open questions: the addresses, the shows, the format, the overnight show, the parody ads, and that the hosts say on air what they are. Chooses the hosts' voices by ear.
 
 ## What AI did not make
 

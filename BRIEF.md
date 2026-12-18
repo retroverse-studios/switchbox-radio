@@ -96,7 +96,7 @@ Rules for the talk:
 
 - **Songs:** only those Third Voice has released (stage "on game page" or "in album" in `third-voice/songs.json`), at their latest version. A sync step fetches them from the Third Voice site, so a new song or version reaches the station without a copy kept here.
 - **Classic songs:** later, the released [Cartridge Classics](../cartridge-classics/BRIEF.md) songs, synced the same way from that project's site, with each song's riddle answer for the host to give.
-- **Voices:** Michael's Voicebox server. The next session needs to find how to call it: its address, its API and the voices it has. Keep the address out of public files, as Third Voice does with its music server.
+- **Voices:** Michael's Voicebox server, with its preset voices (US and UK English, no Australian). `tools/voicebox.py` calls it; the address goes in `.env` and the token in the environment, never in git. One profile per host, named "Radio — <Host>"; the server's other profiles are left alone. Send one request at a time, as the server's GPU is shared.
 - **Jingles:** Canturía, as for the songs.
 
 ## Saying how AI was used
