@@ -83,6 +83,8 @@ Show times are in Perth time (AWST), and the page says so.
 - **Station IDs and jingles:** short sung IDs made with Canturía.
 - **Ads:** parody ads, in the style of 1980s FM radio, for businesses that exist only inside the RetroVerse games: the general store in Last Spur, the courier firm in Dot & Dash, a town council in County Seat, the arcade in Keepers, and the like. Jingles, a cheerful voice, and fast small print at the end ("available at all good trading posts"). They sell nothing real.
 
+  The ideas, game by game, are in [`docs/ads.md`](docs/ads.md).
+
 The hosts know what they are, and now and then they say so: they can joke about never needing a coffee break, or about being "recorded last Tuesday, live for you now". Breaking the fourth wall like this is part of how the station is open about being made with AI.
 
 Rules for the talk:
