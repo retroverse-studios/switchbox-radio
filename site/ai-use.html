@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI is used to make Switchbox Radio · Switchbox Radio</title>
+<meta name="description" content="The station is being planned and its first tools are written. This file grows as the work does.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ai-use">
+<nav class="bar"><div class="wrap">
+  <a class="mark" href="./"><span class="lamp" aria-hidden="true"></span>SWITCHBOX RADIO</a>
+  <span class="links"><a href="./#shows">Shows</a><a href="./#between">On air</a><a href="./#why">Why Switchbox</a><a href="./#made">How it's made</a></span>
+</div></nav>
+<div class="doc-head"><div class="in">
+  <h1>How AI is used to make Switchbox Radio</h1>
+  
+</div></div>
+<main class="doc-wrap">
+  
+  <article class="doc">
+<p>The station is being planned and its first tools are written. This file grows as the work does.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>Brief and documents:</strong> wrote <code>BRIEF.md</code>, this file, the README and the journal, from conversations with Michael Borck.</li>
+<li><strong>Code:</strong> wrote the tools in <code>tools/</code>: a client for the Voicebox speech server and a script that voices test lines in several voices.</li>
+<li><strong>Scripts:</strong> wrote the list of parody ads (<code>docs/ads.md</code>) and the first scripts (<code>scripts/ads/</code>), from the games' own manuals and lore. Each fact a script uses is checked against the game's files, which are named under it.</li>
+<li><strong>Landing page:</strong> designed and wrote the page in <code>site/</code>, including the drawn switch box, from Michael's brief. Its facts about the switch box are checked against the sources in <code>docs/sources/switchbox.md</code>.</li>
+<li><strong>Voices:</strong> the hosts are spoken by a generative AI text-to-speech model, run on Michael's own Voicebox server. So far only test lines have been voiced, for choosing the hosts.</li>
+</ul>
+<p>Planned, and to be described here as each starts: the hosts' links and features, the jingles, and the station's Liquidsoap script. The songs are made by Third Voice, whose <a href="https://third-voice.retroverse.studio/ai-use.html">statement</a> says how.</p>
+<h2 id="what-michael-did">What Michael did</h2>
+<p>Had the idea and chose the name. Settled the brief's open questions: the addresses, the shows, the format, the overnight show, the parody ads, and that the hosts say on air what they are. Chooses the hosts' voices by ear.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p>Liquidsoap and Icecast, which will run the station, are free software by other people. The Atari 2600 and its history belong to the people who made them; the station talks about them and does not speak for them.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<p>Nothing is on air yet, so there is nothing to check. The brief plans the checks: every history fact is checked against sources before it is voiced, and Michael listens to the clips before they go on air.</p>
+<p>Mistakes may remain. If you find one, please open an issue or send a pull request: <a href="https://github.com/retroverse-studios/switchbox-radio/issues">https://github.com/retroverse-studios/switchbox-radio/issues</a></p>
+<h2 id="history">History</h2>
+<p>Commits made with an AI model's help carry a <code>Co-Authored-By</code> line. A commit without one is not marked either way.</p>
+
+  </article>
+</main>
+<footer class="foot"><div class="wrap"><p>Made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/switchbox-radio">repository</a>. <a href="./">Back to the station</a>.</p></div></footer>
+</body>
+</html>

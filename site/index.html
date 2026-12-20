@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchbox Radio: songs and stories from the RetroVerse games</title>
+<meta name="description" content="An internet radio station for RetroVerse Studios' Atari 2600 games: a song for every game, hosts who know they are made, and ads for things you can only buy inside the games.">
+<meta property="og:title" content="Switchbox Radio">
+<meta property="og:description" content="Songs and stories from the RetroVerse games. Flip the switch from TV to GAME.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="bar"><div class="wrap">
+  <a class="mark" href="./"><span class="lamp" aria-hidden="true"></span>SWITCHBOX RADIO</a>
+  <span class="links"><a href="#shows">Shows</a><a href="#between">On air</a><a href="#why">Why Switchbox</a><a href="#made">How it's made</a></span>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <p class="kicker">Internet radio · Perth time · always on soon</p>
+    <h1>Switchbox<br>Radio</h1>
+    <p class="lede">Songs and stories from the RetroVerse games. A song for every game, hosts who know exactly what they are, and ads for things you can only buy inside a cartridge.</p>
+    <div class="dial" aria-hidden="true">
+      <div class="scale"><span>BREAKFAST</span><span>AFTERNOON</span><span>CLASSICS</span><span>LATE</span><span>TEST</span></div>
+      <div class="needle" id="needle"></div>
+    </div>
+  </div>
+
+  <div class="set">
+    <div class="tv">
+      <div class="screen" id="screen">
+        <canvas id="snow" width="160" height="120" aria-hidden="true"></canvas>
+        <div class="ident" id="ident">
+          <p class="ident-call">SWITCHBOX</p>
+          <p class="ident-sub">RADIO</p>
+          <p class="ident-now" id="ident-now">tuning…</p>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+      </div>
+      <div class="tv-foot"><span>CH</span><i></i><i></i></div>
+    </div>
+
+    <button class="switchbox" id="switch" type="button" aria-pressed="false" aria-label="Switch box: flip between TV and GAME">
+      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+        <!-- aerial lead: flat twin lead going up out of frame -->
+        <path d="M128 0 V40" class="lead"/><path d="M140 0 V40" class="lead"/>
+        <rect x="124" y="0" width="20" height="40" class="lead-web"/>
+        <!-- the console's cable, out the side -->
+        <path d="M262 98 C300 98 300 150 320 150" class="cable"/>
+        <!-- the box -->
+        <rect x="40" y="40" width="226" height="104" rx="10" class="box"/>
+        <rect x="40" y="40" width="226" height="16" rx="8" class="box-top"/>
+        <!-- screw terminals -->
+        <circle cx="128" cy="48" r="7" class="screw"/><circle cx="140" cy="48" r="7" class="screw"/>
+        <path d="M124 48 h8 M136 48 h8" class="slot"/>
+        <!-- label plate and track -->
+        <rect x="70" y="72" width="166" height="54" rx="6" class="plate"/>
+        <text x="94" y="120" class="lbl">TV</text>
+        <text x="186" y="120" class="lbl">GAME</text>
+        <rect x="92" y="84" width="124" height="16" rx="8" class="track"/>
+        <g id="knob" class="knob"><rect x="94" y="80" width="46" height="24" rx="5"/><path d="M108 85 v14 M117 85 v14 M126 85 v14" class="grip"/></g>
+        <text x="50" y="162" class="tiny">AERIAL ↑</text>
+        <text x="252" y="162" class="tiny">→ CONSOLE</text>
+      </svg>
+      <span class="switch-hint" id="hint">Flip it</span>
+    </button>
+  </div>
+</div></header>
+
+<section class="player"><div class="wrap player-in">
+  <button class="play" type="button" disabled aria-label="Play (the station is not on air yet)"><span aria-hidden="true">▶</span></button>
+  <div class="player-text">
+    <p class="status"><span class="air off">OFF AIR</span> The station is being built.</p>
+    <p class="small">When it goes on air, the stream will be at <code>radio.retroverse.studio</code> and will play in a browser, in VLC and in radio apps. <span id="clock-line"></span></p>
+  </div>
+</div></section>
+
+<div class="crawl" aria-label="Sample ads and reports">
+  <div class="crawl-in" id="crawl">
+    <span><b>KEYWICK TRAFFIC</b> A red van on Quayside, going much too fast. Sergeant Hale is counting.</span>
+    <span><b>THE PADDOCK</b> No visitor has ever been eaten. Steel fencing, $1,500 installed.</span>
+    <span><b>ISLAND WEATHER</b> Blue clouds shore to shore. Grey ones that flicker: check your sea wall.</span>
+    <span><b>IRON LINE</b> Four railheads, fifteen dollars. Remember, friend: the wire beats the train.</span>
+    <span><b>LOT &amp; BLOCK TRAFFIC</b> Cars on every road. They are only there to look at.</span>
+    <span><b>BLACK HOLE DRIVE-THRU</b> Free fuel. Time may vary.</span>
+    <span><b>BARROW &amp; SONS</b> Your stone in three honest lines: how deep, how much gold, and what got you.</span>
+    <span><b>THE BRICK WORKS</b> Houses nobody. Earns nothing. Eight dollars.</span>
+  </div>
+</div>
+
+<main>
+
+<section id="shows" class="block"><div class="wrap">
+  <h2>On the dial</h2>
+  <p class="intro">Five shows and an hour of plain music, every day, in Perth time (AWST). Each show has its own host and its own manner. The station never stops; overnight, the test pattern keeps it company.</p>
+  <ol class="shows" id="shows-list">
+    <li data-from="6" data-to="10"><span class="t">6–10 am</span><h3>Breakfast</h3><p>Bright. Time checks, short facts, and the traffic from Keywick.</p></li>
+    <li data-from="10" data-to="12"><span class="t">10 am–12</span><h3>Music</h3><p>Songs and station IDs. Nobody talks.</p></li>
+    <li data-from="12" data-to="18"><span class="t">12–6 pm</span><h3>Afternoon</h3><p>A game in the spotlight each hour, and the stories behind the songs.</p></li>
+    <li data-from="18" data-to="21"><span class="t">6–9 pm</span><h3>Cartridge Classics</h3><p>Songs about the classic cartridges of the era, told as stories. Some are riddles: the song never names its cartridge, and the host tells you afterwards.</p></li>
+    <li data-from="21" data-to="26"><span class="t">9 pm–2 am</span><h3>Late Night</h3><p>Slower. The songs from the deep, and longer pieces of history.</p></li>
+    <li data-from="2" data-to="6"><span class="t">2–6 am</span><h3>Test Pattern</h3><p>No host. Songs, station IDs, and now and then a quiet time check. Named for the card a TV channel showed after it closed down for the night.</p></li>
+  </ol>
+</div></section>
+
+<section id="between" class="block alt"><div class="wrap">
+  <h2>Between the songs</h2>
+  <div class="cards">
+    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
+    <article class="card"><p class="tag">THE HOSTS</p><h3>They know what they are</h3><p>The hosts are made-up people with voices made by generative AI models. They will tell you so, now and then, usually with a joke. One of them hasn't had a coffee since last Tuesday. That is when they were recorded.</p></article>
+    <article class="card"><p class="tag">THE ADS</p><h3>Nothing you can buy</h3><p>A saloon in the Cinder Basin, a spare tank for the deep, steel fencing for a twelve-thousand-dollar dinosaur. Every ad is for something that exists only inside a RetroVerse game. They sell nothing real, and there are no real ads.</p></article>
+    <article class="card"><p class="tag">TRAFFIC &amp; WEATHER</p><h3>Reports from the worlds</h3><p>Traffic from the streets of Keywick, where the couriers race, and from the roads of a growing town where the cars are only there to look at. Weather for the island colony: blue clouds bring rain, grey ones bring trouble.</p></article>
+    <article class="card"><p class="tag">HISTORY</p><h3>The console and its people</h3><p>How the 2600 made pictures and sound, and the people who made its games. Every fact is checked against sources before it is voiced. The hosts talk about the people who came before; they never speak for them.</p></article>
+    <article class="card"><p class="tag">CALLERS</p><h3>Made up, and say so</h3><p>Listeners call in with a question, a memory or a request. They are fictional, and nothing on air pretends otherwise. No call ever claims to come from a real person.</p></article>
+  </div>
+</div></section>
+
+<section id="news" class="block"><div class="wrap">
+  <h2>The Keepers report</h2>
+  <p class="intro">News from the places the Keepers keep open, read on the hour by whoever is on air.</p>
+  <ul class="news">
+    <li><span class="where">THE ARCADE · 1981</span>Children arriving with three to seven quarters each. The landlord reminds everyone that the rent goes up in January.</li>
+    <li><span class="where">THE JUNCTION · 1890s</span>Coal to the port pays two hundred dollars a wagon. The bank says it is very willing to lend.</li>
+    <li><span class="where">THE PADDOCK · 1920s</span>Steel fences going up. Management repeats that no visitor has ever been eaten.</li>
+    <li><span class="where">THE ROADSIDE · 1950s</span>Traffic is up again this year. The state has said something about a bypass. Nobody is worried yet.</li>
+    <li><span class="where">THE ISLAND · 1720s</span>The rain has been kind. The Company will be along for its due at the end of the season.</li>
+    <li><span class="where">THE AIRFIELD · late 1940s</span>Air show this week: twice the planes. The grass has been mown, probably.</li>
+  </ul>
+</div></section>
+
+<section id="why" class="block alt"><div class="wrap why">
+  <div>
+    <h2>Why Switchbox</h2>
+    <p>The Atari 2600 came out in 1977, and it had no screen of its own. It sent its picture into the television through the TV's aerial input, as if it were one more channel. In North America the console used channel 2 or 3, set by a little switch on the console; other countries used other channels.</p>
+    <p>So on the back of the set, at the end of the aerial's lead, sat a small switch box. The aerial went into it, and so did the cable from the console. A slide switch on the front chose between them: <strong>TV</strong>, or <strong>GAME</strong>.</p>
+    <p>Flip it one way, and you got whatever the stations were showing. Flip it the other, and the room was yours. This station is named after that switch, and the moment you flipped it.</p>
+    <p class="small">Listeners will hear the story on air too, as one of the station IDs.</p>
+  </div>
+  <figure class="mini-diagram" aria-hidden="true">
+    <svg viewBox="0 0 300 200">
+      <rect x="20" y="20" width="150" height="110" rx="14" class="d-tv"/>
+      <rect x="34" y="32" width="122" height="86" rx="10" class="d-screen"/>
+      <text x="95" y="80" class="d-txt" text-anchor="middle">TV</text>
+      <path d="M95 0 L80 20 M95 0 L110 20" class="d-ant"/>
+      <path d="M170 75 H210" class="d-wire"/>
+      <rect x="210" y="58" width="70" height="36" rx="6" class="d-box"/>
+      <text x="245" y="81" class="d-small" text-anchor="middle">TV | GAME</text>
+      <path d="M245 94 V150 H120" class="d-wire"/>
+      <rect x="40" y="140" width="80" height="34" rx="5" class="d-console"/>
+      <text x="80" y="162" class="d-small" text-anchor="middle">CONSOLE</text>
+    </svg>
+  </figure>
+</div></section>
+
+<section id="hosts" class="block"><div class="wrap">
+  <h2>The hosts</h2>
+  <p class="intro">Four hosts, one for each show with a voice. Their names and voices are being chosen now.</p>
+  <div class="hosts">
+    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Breakfast</h3><p>Voice being chosen.</p></article>
+    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Afternoon</h3><p>Voice being chosen.</p></article>
+    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Cartridge Classics</h3><p>Voice being chosen.</p></article>
+    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Late Night</h3><p>Voice being chosen.</p></article>
+  </div>
+</div></section>
+
+<section id="made" class="block alt"><div class="wrap prose">
+  <h2>How it's made</h2>
+  <p>Nothing on Switchbox Radio is live, but it is meant to sound live. Every song, link, ad and report is recorded first. A small program on a server picks what plays next and follows the clock and the shows, and one stream goes out to everyone at once.</p>
+  <p>The songs come from Third Voice. The hosts' words are written from the games' own manuals and stories, and every fact about the console's history is checked before it is voiced. I listen to every clip before it goes on air.</p>
+</div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap prose">
+  <p><strong>Who made this, and how.</strong> I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert; the people who built the scene are. This station is made with the help of generative AI models: the scripts, the hosts' voices, the jingles and the songs. <a href="ai-use.html">How AI was used</a> says which parts the models made and how the work is checked, and <a href="journal.html">the journal</a> follows the station as it is made.</p>
+  <p>More: <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> · <a href="https://third-voice.retroverse.studio/">Third Voice</a> · <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> · the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a> · <a href="https://github.com/retroverse-studios/switchbox-radio">GitHub</a></p>
+  <p>Words, recorded talk and jingles under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code under MIT. Every business, product and caller on air is made up. Atari and Atari 2600 are trademarks of their owner, who has no part in this station. Michael Borck · <a href="https://retroverse.studio/">RetroVerse Studios</a></p>
+</div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sw = document.getElementById('switch');
+  const screen = document.getElementById('screen');
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(canvas.width, canvas.height);
+  let game = false, raf = 0, last = 0;
+
+  function snowFrame(t) {
+    if (t - last > 45) {
+      last = t;
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = Math.random() * 255 | 0;
+        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    if (!game && !reduce) raf = requestAnimationFrame(snowFrame);
+  }
+
+  function set(on) {
+    game = on;
+    sw.setAttribute('aria-pressed', on);
+    screen.classList.toggle('game', on);
+    document.getElementById('hint').textContent = on ? 'GAME' : 'TV';
+    cancelAnimationFrame(raf);
+    if (!on) { if (reduce) snowFrame(1e9); else raf = requestAnimationFrame(snowFrame); }
+  }
+  sw.addEventListener('click', () => set(!game));
+  set(false);
+  setTimeout(() => { if (!game) set(true); }, reduce ? 0 : 1400);
+
+  // Perth clock: which show would be on now.
+  const shows = [...document.querySelectorAll('#shows-list li')];
+  function tick() {
+    const parts = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Perth', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const h = +parts.find(p => p.type === 'hour').value, m = +parts.find(p => p.type === 'minute').value;
+    const now = h + m / 60;
+    let current = null;
+    for (const li of shows) {
+      const a = +li.dataset.from, b = +li.dataset.to;
+      const on = (now >= a && now < b) || (b > 24 && now + 24 < b);
+      li.classList.toggle('now', on);
+      if (on) current = li.querySelector('h3').textContent;
+    }
+    const time = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Perth', hour: 'numeric', minute: '2-digit' }).format(new Date());
+    document.getElementById('clock-line').textContent = `In Perth it is ${time}, the hour for ${current}.`;
+    document.getElementById('ident-now').textContent = `${time} PERTH · ${current.toUpperCase()}`;
+    const idx = { 'Breakfast': 0, 'Music': 0.5, 'Afternoon': 1, 'Cartridge Classics': 2, 'Late Night': 3, 'Test Pattern': 4 }[current] ?? 0;
+    document.getElementById('needle').style.left = `${6 + idx * 22}%`;
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

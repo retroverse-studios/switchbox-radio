@@ -2,7 +2,7 @@
 
 An internet radio station for RetroVerse Studios' Atari 2600 games. It plays the [Third Voice](https://third-voice.retroverse.studio/) songs, one for each game, with hosts talking between them about the games, the songs and the 2600's history. Named after the switch box on the back of the TV that chose between the aerial and the Atari.
 
-**Status, 2026-12-18:** a brief and the first tools, for choosing the hosts' voices. Nothing is on air yet. Start with [`BRIEF.md`](BRIEF.md); [`JOURNAL.md`](JOURNAL.md) has the notes as it is made.
+**Status, 2026-12-20:** a brief, the voice tools, a list of parody ads with the first scripts, and a landing page in `site/` (to be published at switchbox-radio.retroverse.studio). Nothing is on air yet. Start with [`BRIEF.md`](BRIEF.md); [`JOURNAL.md`](JOURNAL.md) has the notes as it is made.
 
 ## Who made this, and how
 

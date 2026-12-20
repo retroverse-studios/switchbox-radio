@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal · Switchbox Radio</title>
+<meta name="description" content="Notes as the station is made, for a later making-of. The day's conversations are copied to journal-raw/, which stays out of git.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-journal">
+<nav class="bar"><div class="wrap">
+  <a class="mark" href="./"><span class="lamp" aria-hidden="true"></span>SWITCHBOX RADIO</a>
+  <span class="links"><a href="./#shows">Shows</a><a href="./#between">On air</a><a href="./#why">Why Switchbox</a><a href="./#made">How it's made</a></span>
+</div></nav>
+<div class="doc-head"><div class="in">
+  <h1>Journal</h1>
+  
+</div></div>
+<main class="doc-wrap">
+  
+  <article class="doc">
+<p>Notes as the station is made, for a later making-of. The day's conversations are copied to <code>journal-raw/</code>, which stays out of git.</p>
+<h2 id="2026-12-18">2026-12-18</h2>
+<p><strong>The idea.</strong> While the Third Voice songs were being sung, Michael asked whether the 35 songs could become an internet radio station: hosts talking between songs, voiced on his Voicebox server, with Atari 2600 history, his games and the songs, made-up callers, and different shows at different times of day. Pre-recorded, but chosen as it goes, so it feels live and is never the same loop.</p>
+<p><strong>How it would work.</strong> Liquidsoap runs the station and Icecast sends it to listeners, both on his VPS. A stream costs about 43 to 58 MB an hour per listener, so bandwidth is small. A cheaper idea was set aside: a web page that works out what is on from the clock and plays files from GitHub Pages. It needs no server, but it plays only on that page, not in radio apps.</p>
+<p><strong>The name.</strong> Switchbox Radio, after the switch box on the back of the TV that chose between the aerial and the Atari. He wants listeners to learn that, on air and on the landing page. Icecast's own status page is not a landing page, so the station gets one on GitHub Pages like the other sites.</p>
+<p><strong>The folder.</strong> Made with <code>BRIEF.md</code>, this journal, <code>README.md</code>, <code>AI-USE.md</code> and the licences. Work continues in a new session in this folder.</p>
+<p><strong>The open questions, settled the same day.</strong> The page goes at switchbox-radio.retroverse.studio and the stream at radio.retroverse.studio. Liquidsoap and Icecast run in Docker on the VPS, since everything else there already does, with Caddy in front as for his other services. MP3 at 128 kbps. One station ID will say on air that the station is made with AI. There will be four shows, and one of them is new: Cartridge Classics, for the tribute songs about classic 2600 games that he started planning the same day. Classic songs will also turn up in the other shows among his own games. He will hear clips on a listening page, batch by batch, after their facts are checked.</p>
+<p><strong>Round the clock, with ads that sell nothing.</strong> Next he asked whether the station should run 24 hours, whether there could be parody ads for the feel of a commercial FM station, and whether the hosts could break the fourth wall about being AI. All three are now in. Test Pattern, 2 to 6am, is music with no host, named after the test card a TV channel showed once it had closed for the night. The ads are 1980s-style spots for businesses that exist only inside his games, such as the Last Spur general store or the Dot &amp; Dash couriers, never for real companies. The hosts can joke about what they are, which keeps the station open about being AI without making it sound like a warning.</p>
+<p><strong>First voices.</strong> Michael passed on the Voicebox instructions. The voices are presets, US and UK, male and female; none is Australian. A small client (<code>tools/voicebox.py</code>) and an audition script (<code>tools/audition.py</code>) voice two test links, a breakfast one and a late-night one, in twelve voices, so he can choose the hosts by ear. The breakfast link already breaks the fourth wall: the host has not had a coffee, because the host was recorded last Tuesday. One snag on the way: macOS would not let this Mac's Python reach the server on the home network, though curl could, so the tools use the server's public address with its token. Another: the first run reused one profile and changed its voice for each audition, but the server keeps a profile's voice once it is made, so all twelve came out in the same voice. Two clips of exactly the same length gave it away. Now each voice gets its own profile, deleted once the hosts are chosen.</p>
+<p><strong>Paused on the voices.</strong> He listened to the twelve preset voices and found them a little flat. The server has more to offer: a written-description voice type (the only way to an Australian accent) and a per-line instruction for emotion on another engine. Both failed when tried, one with a server error and one because the GPU was full. Narra, his podcast tool, was considered and set aside: it has no route to this server, and it writes its own scripts, where the station's are checked fact by fact. He is now trying other models on the Voicebox server and may update it, so the voices wait for that. Two test profiles, "Radio — Audition design-aus" and "Radio — Audition qwen-ryan", are on the server with the other audition profiles; <code>tools/audition.py --clean</code> removes them all.</p>
+<h2 id="2026-12-20">2026-12-20</h2>
+<p><strong>The ads list.</strong> While the voices wait, Michael asked for a big list of parody ads for things inside his games: a stay at the saloon in Last Spur, a dive tank from Wake Diver, a holiday in Long Haul, couriers from Dot &amp; Dash, land in Lot &amp; Block. Four agents read about thirty games' manuals, lore, comics and lyrics in parallel, collecting each world's places, trades and goods, and what to stay clear of: other people's games, real people and real brands, and spoilers. The list in <code>docs/ads.md</code> has about 270 ideas, from the Black Hole Drive-Thru ("free fuel, time may vary") to the Brick Works ("houses nobody, earns nothing"). The Cartridge Worlds songs were left out, since those worlds frame other people's cartridges. Names invented for an ad are marked, for Michael to accept or strike.</p>
+<p><strong>The first scripts.</strong> Michael liked the whole list, new names included, and asked for a first batch. Twenty-two scripts went into <code>scripts/ads/batch-01.md</code>: fifteen ads and seven station spots, among them a Keywick traffic report, the Island colony's weather, three classifieds from three games, and a public notice from Sergeant Hale ("I am counting"). Each script names the file every one of its facts came from, and each was checked before it was written. They wait for the voices.</p>
+<p><strong>A landing page.</strong> Michael asked for the page early, with placeholders, and wanted it to feel cool. The hero is a drawn switch box beside a small TV: on TV the screen shows snow, and on GAME it shows the station's call sign and Perth's time. Below it are a radio dial whose needle finds the current show, a crawl of ads and reports, the shows with the one on this hour lit, a Keepers news desk, the story of the name, the hosts still to be cast, and the AI statement. The switch box story was checked first: the console sent its picture through the TV's aerial input, on channel 2 or 3 in North America, with a switch box choosing between aerial and console. The exact channels elsewhere were left out because the sources disagree (<code>docs/sources/switchbox.md</code>). No other company's game is named on the page; the classics show is described by what it does.</p>
+
+  </article>
+</main>
+<footer class="foot"><div class="wrap"><p>Made from <code>JOURNAL.md</code> in the <a href="https://github.com/retroverse-studios/switchbox-radio">repository</a>. <a href="./">Back to the station</a>.</p></div></footer>
+</body>
+</html>

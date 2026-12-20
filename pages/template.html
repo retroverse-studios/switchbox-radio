@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{plainTitle}} · Switchbox Radio</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-{{name}}">
+<nav class="bar"><div class="wrap">
+  <a class="mark" href="./"><span class="lamp" aria-hidden="true"></span>SWITCHBOX RADIO</a>
+  <span class="links"><a href="./#shows">Shows</a><a href="./#between">On air</a><a href="./#why">Why Switchbox</a><a href="./#made">How it's made</a></span>
+</div></nav>
+<div class="doc-head"><div class="in">
+  <h1>{{title}}</h1>
+  {{pdf}}
+</div></div>
+<main class="doc-wrap{{tocClass}}">
+  {{toc}}
+  <article class="doc">
+{{content}}
+  </article>
+</main>
+<footer class="foot"><div class="wrap"><p>Made from <code>{{from}}</code> in the <a href="{{repo}}">repository</a>. <a href="./">Back to the station</a>.</p></div></footer>
+</body>
+</html>
