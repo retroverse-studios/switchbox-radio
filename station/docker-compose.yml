@@ -1,0 +1,40 @@
+# Switchbox Radio: Icecast and Liquidsoap.
+#
+#   cd station && docker compose up -d --build
+#   listen at http://localhost:8000/live
+#
+# Passwords come from station/.env (not in git); see .env.example.
+# media/ (songs, clips, playlists, now-playing.json) sits beside this folder
+# and is not in git either: tools/sync_songs.py and tools/make_clips.py fill it.
+
+name: switchbox-radio
+
+services:
+  icecast:
+    build: ./icecast
+    container_name: switchbox-icecast
+    restart: unless-stopped
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD}
+      ICECAST_ADMIN_PASSWORD: ${ICECAST_ADMIN_PASSWORD}
+      ICECAST_HOSTNAME: ${ICECAST_HOSTNAME:-localhost}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ../media/np:/usr/share/icecast/web/np:ro
+
+  liquidsoap:
+    image: savonet/liquidsoap:v2.4.7
+    container_name: switchbox-liquidsoap
+    restart: unless-stopped
+    depends_on:
+      - icecast
+    command: ["/station/radio.liq"]
+    environment:
+      TZ: Australia/Perth
+      ICECAST_HOST: icecast
+      ICECAST_SOURCE_PASSWORD: ${ICECAST_SOURCE_PASSWORD}
+    volumes:
+      - ./radio.liq:/station/radio.liq:ro
+      - ../media:/media:ro
+      - ../media/np:/np

@@ -131,6 +131,8 @@ The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles an
 
 ## First steps
 
-1. Find the Voicebox server's API, and make a handful of test clips in two or three voices.
-2. Write the Liquidsoap script for one show with the four released songs and those clips, and run it on this Mac with a local Icecast.
-3. Then the VPS, the stream address, the landing page, and the clip library.
+1. Done (2026-12-18): the Voicebox server's API, and test clips in twelve voices.
+2. Done (2026-12-21): the station runs on this Mac in Docker, with all the released songs, the station IDs and the ads in stand-in voices, the shows by Perth time, and now-playing.json. See the README.
+3. The page reads now-playing.json and plays the stream.
+4. The VPS and radio.retroverse.studio.
+5. The real voices replace the stand-ins, and the hosts' links are written.

@@ -1,0 +1,130 @@
+# Switchbox Radio: the station.
+#
+# Plays the Third Voice songs with station IDs and ads between them, follows the
+# shows by Perth time, sends one MP3 stream to Icecast, and writes
+# now-playing.json for the landing page.
+#
+# Everything it plays comes from playlists in /media/playlists, written by
+# tools/sync_songs.py and tools/make_clips.py. Each line carries a label
+# (kind, title, game, links). A playlist is read again when its file changes,
+# so new songs and better clips arrive without restarting the station.
+
+settings.log.stdout := true
+settings.log.file := false
+settings.log.level := 3
+
+# The song files carry their lyrics in their tags; the station does not need them.
+settings.request.metadata_decoders.recode.exclude := ["uslt", "lyrics", "unsyncedlyrics", "apic", "pic"]
+
+media = "/media/playlists"
+np_file = "/np/now-playing.json"
+
+def pl(name) =
+  playlist(id=name, mode="randomize", reload_mode="watch", mime_type="audio/x-mpegurl", "#{media}/#{name}.m3u")
+end
+
+# --- Songs ---------------------------------------------------------------
+
+games = pl("songs-games")
+machine = pl("songs-machine")
+worlds = pl("songs-worlds")
+classics = pl("songs-classics")
+seasons = pl("songs-seasons")
+
+def is_december() =
+  time.local().month == 12
+end
+
+# Most of the day: our own games, with a few songs about the machine, the
+# worlds and the classics among them. In December, the Christmas songs too.
+everyday = random(weights=[8, 1, 1, 2], [games, machine, worlds, classics])
+december = random(weights=[8, 1, 1, 2, 1], [games, machine, worlds, classics, seasons])
+music = fallback(track_sensitive=true, [switch([(is_december, december)]), everyday])
+
+# Cartridge Classics, 6-9pm: mostly classics and worlds, some of our own.
+classics_mix = random(weights=[4, 2, 1], [classics, worlds, games])
+
+# --- Between the songs ---------------------------------------------------
+
+ids = pl("clips-ids")
+ads = pl("clips-ads")
+night_ids = pl("clips-night")
+
+# Four songs, then a break: an ad or a station ID, in turn. At about four
+# minutes a song that is two ads and two IDs an hour.
+breaks = rotate([ads, ids])
+with_ads = rotate(weights=[4, 1], [music, breaks])
+classics_show = rotate(weights=[4, 1], [classics_mix, breaks])
+
+# No ads in the hour of plain music or in the test pattern: songs and IDs.
+plain = rotate(weights=[4, 1], [music, ids])
+test_pattern = rotate(weights=[5, 1], [music, rotate([night_ids, ids])])
+
+# --- The shows, in Perth time (the container runs on Australia/Perth) -----
+
+station = switch(id="shows", [
+  ({ 6h-10h }, with_ads),        # Breakfast
+  ({ 10h-12h }, plain),          # Music, nobody talks
+  ({ 12h-18h }, with_ads),       # Afternoon
+  ({ 18h-21h }, classics_show),  # Cartridge Classics
+  ({ 21h-2h }, with_ads),        # Late Night
+  ({ 2h-6h }, test_pattern),     # Test Pattern
+])
+
+# If every playlist fails, play the songs at random so the stream never stops.
+station = fallback(track_sensitive=false, [station, music])
+station = crossfade(duration=4., fade_in=1.5, fade_out=2.5, station)
+station = mksafe(station)
+
+# --- Now playing, for the page -------------------------------------------
+
+def show_name() =
+  h = time.local().hour
+  if h >= 6 and h < 10 then "Breakfast"
+  elsif h >= 10 and h < 12 then "Music"
+  elsif h >= 12 and h < 18 then "Afternoon"
+  elsif h >= 18 and h < 21 then "Cartridge Classics"
+  elsif h >= 21 or h < 2 then "Late Night"
+  else "Test Pattern" end
+end
+
+history = ref([])
+
+def item(m) =
+  {
+    kind = m["kind"],
+    title = m["title"],
+    game = m["game"],
+    link = m["link"],
+    lyrics = m["lyrics"],
+    image = m["image"],
+    about = m["about"],
+    started = time()
+  }
+end
+
+def write_now_playing(m) =
+  if m["kind"] != "" then
+    it = item(m)
+    history := list.prefix(11, it :: history())
+    played = list.tl(history())
+    data = json.stringify({station = "Switchbox Radio", show = show_name(), now = it, played = played})
+    file.write(atomic=true, temp_dir="/np", data=data, np_file)
+  end
+end
+
+station.on_track(synchronous=false, write_now_playing)
+
+# --- The stream ----------------------------------------------------------
+
+output.icecast(
+  %mp3(bitrate=128, samplerate=44100, stereo=true),
+  host=environment.get(default="icecast", "ICECAST_HOST"),
+  port=8000,
+  password=environment.get("ICECAST_SOURCE_PASSWORD"),
+  mount="/live",
+  name="Switchbox Radio",
+  description="Songs and stories from the RetroVerse games",
+  url="https://switchbox-radio.retroverse.studio/",
+  station
+)
