@@ -31,7 +31,7 @@
   <div class="set">
     <div class="tv">
       <div class="screen" id="screen">
-        <canvas id="snow" width="160" height="120" aria-hidden="true"></canvas>
+        <canvas id="tube" width="160" height="120" aria-hidden="true"></canvas>
         <div class="ident" id="ident">
           <p class="ident-call">SWITCHBOX</p>
           <p class="ident-sub">RADIO</p>
@@ -42,8 +42,8 @@
       <div class="tv-foot"><span>CH</span><i></i><i></i></div>
     </div>
 
-    <button class="switchbox" id="switch" type="button" aria-pressed="false" aria-label="Switch box: flip between TV and GAME">
-      <svg viewBox="0 0 320 170" role="img" aria-hidden="true">
+    <div class="switchbox" id="switch" data-pos="tv">
+      <svg viewBox="0 0 320 170" aria-hidden="true">
         <!-- aerial lead: flat twin lead going up out of frame -->
         <path d="M128 0 V40" class="lead"/><path d="M140 0 V40" class="lead"/>
         <rect x="124" y="0" width="20" height="40" class="lead-web"/>
@@ -55,17 +55,23 @@
         <!-- screw terminals -->
         <circle cx="128" cy="48" r="7" class="screw"/><circle cx="140" cy="48" r="7" class="screw"/>
         <path d="M124 48 h8 M136 48 h8" class="slot"/>
-        <!-- label plate and track -->
-        <rect x="70" y="72" width="166" height="54" rx="6" class="plate"/>
-        <text x="94" y="120" class="lbl">TV</text>
-        <text x="186" y="120" class="lbl">GAME</text>
-        <rect x="92" y="84" width="124" height="16" rx="8" class="track"/>
-        <g id="knob" class="knob"><rect x="94" y="80" width="46" height="24" rx="5"/><path d="M108 85 v14 M117 85 v14 M126 85 v14" class="grip"/></g>
+        <!-- label plate and track: three positions -->
+        <rect x="52" y="66" width="202" height="62" rx="6" class="plate"/>
+        <text x="87" y="120" class="lbl lbl-tv" text-anchor="middle">TV</text>
+        <text x="152" y="120" class="lbl lbl-game" text-anchor="middle">GAME</text>
+        <text x="217" y="120" class="lbl lbl-radio" text-anchor="middle">RADIO</text>
+        <rect x="62" y="84" width="182" height="16" rx="8" class="track"/>
+        <g id="knob" class="knob"><rect x="64" y="80" width="46" height="24" rx="5"/><path d="M78 85 v14 M87 85 v14 M96 85 v14" class="grip"/></g>
         <text x="50" y="162" class="tiny">AERIAL ↑</text>
         <text x="252" y="162" class="tiny">→ CONSOLE</text>
       </svg>
+      <div class="positions" role="radiogroup" aria-label="Switch box">
+        <button type="button" role="radio" data-pos="tv" aria-checked="true" tabindex="0">TV</button>
+        <button type="button" role="radio" data-pos="game" aria-checked="false" tabindex="-1">GAME</button>
+        <button type="button" role="radio" data-pos="radio" aria-checked="false" tabindex="-1">RADIO</button>
+      </div>
       <span class="switch-hint" id="hint">Flip it</span>
-    </button>
+    </div>
   </div>
 </div></header>
 
@@ -162,7 +168,7 @@
     <h2>Why Switchbox</h2>
     <p>The Atari 2600 came out in 1977, and it had no screen of its own. It sent its picture into the television through the TV's aerial input, as if it were one more channel. In North America the console used channel 2 or 3, set by a little switch on the console; other countries used other channels.</p>
     <p>So on the back of the set, at the end of the aerial's lead, sat a small switch box. The aerial went into it, and so did the cable from the console. A slide switch on the front chose between them: <strong>TV</strong>, or <strong>GAME</strong>.</p>
-    <p>Flip it one way, and you got whatever the stations were showing. Flip it the other, and the room was yours. This station is named after that switch, and the moment you flipped it.</p>
+    <p>Flip it one way, and you got whatever the stations were showing. Flip it the other, and the room was yours. This station is named after that switch, and the moment you flipped it. The switch at the top of this page has a third position, RADIO, that the real box never had.</p>
     <p class="small">Listeners will hear the story on air too, as one of the station IDs.</p>
   </div>
   <figure class="mini-diagram" aria-hidden="true">
@@ -209,37 +215,240 @@
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The little TV. One 160 by 120 canvas, drawn in chunky pixels like the console's own picture.
   const sw = document.getElementById('switch');
   const screen = document.getElementById('screen');
-  const canvas = document.getElementById('snow');
+  const canvas = document.getElementById('tube');
   const ctx = canvas.getContext('2d');
-  const img = ctx.createImageData(canvas.width, canvas.height);
-  let game = false, raf = 0, last = 0;
+  const W = 160, H = 120;
+  const snow = ctx.createImageData(W, H);
+  const rect = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, w, h); };
 
-  function snowFrame(t) {
-    if (t - last > 45) {
-      last = t;
-      const d = img.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const v = Math.random() * 255 | 0;
-        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
-      }
-      ctx.putImageData(img, 0, 0);
+  // A 3 by 5 pixel font, capitals and digits only.
+  const GLYPHS = {
+    A:'010101111101101', B:'110101110101110', C:'011100100100011', D:'110101101101110', E:'111100110100111',
+    F:'111100110100100', G:'011100101101011', H:'101101111101101', I:'111010010010111', J:'001001001101010',
+    K:'101101110101101', L:'100100100100111', M:'101111111101101', N:'110101101101101', O:'010101101101010',
+    P:'110101110100100', Q:'010101101110011', R:'110101110101101', S:'011100010001110', T:'111010010010010',
+    U:'101101101101111', V:'101101101101010', W:'101101111111101', X:'101101010101101', Y:'101101010010010',
+    Z:'111001010100111', 0:'111101101101111', 1:'010110010010111', 2:'110001010100111', 3:'110001010001110',
+    4:'101101111001001', 5:'111100110001110', 6:'011100111101111', 7:'111001010010010', 8:'111101111101111',
+    9:'111101111001110', '.':'000000000000010', ',':'000000000010100', ':':'000010000010000', '-':'000000111000000',
+    "'":'010010000000000', '&':'010101010101011', '$':'011110010011110', '!':'010010010000010', '·':'000000010000000', ' ':'000000000000000'
+  };
+  function text(str, x, y, c, s = 1) {
+    ctx.fillStyle = c;
+    for (const ch of str.toUpperCase()) {
+      const g = GLYPHS[ch] || GLYPHS[' '];
+      for (let i = 0; i < 15; i++) if (g[i] === '1') ctx.fillRect(x + (i % 3) * s, y + (i / 3 | 0) * s, s, s);
+      x += 4 * s;
     }
-    if (!game && !reduce) raf = requestAnimationFrame(snowFrame);
+    return x;
+  }
+  const textWidth = (str, s = 1) => str.length * 4 * s;
+
+  // Static, between channels.
+  function drawSnow() {
+    const d = snow.data;
+    for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    ctx.putImageData(snow, 0, 0);
   }
 
-  function set(on) {
-    game = on;
-    sw.setAttribute('aria-pressed', on);
-    screen.classList.toggle('game', on);
-    document.getElementById('hint').textContent = on ? 'GAME' : 'TV';
-    cancelAnimationFrame(raf);
-    if (!on) { if (reduce) snowFrame(1e9); else raf = requestAnimationFrame(snowFrame); }
+  // TV: a made-up channel 3 news desk, reading the station's own made-up news.
+  const STORIES = [
+    { head: 'WATER RISING · CROSSING', pic: picFlood },
+    { head: 'KEYWICK TRAFFIC', pic: picTraffic },
+    { head: 'ISLAND WEATHER', pic: picWeather },
+  ];
+  const TICKER = 'WATER RISING IN CROSSING. THE FLOOD IS A MONTH AWAY.  ·  A RED VAN ON QUAYSIDE, GOING MUCH TOO FAST. SERGEANT HALE IS COUNTING.  ·  BLUE CLOUDS SHORE TO SHORE. GREY ONES THAT FLICKER: CHECK YOUR SEA WALL.  ·  ';
+  function picFlood(t, x, y, w, h) {
+    rect(x, y, w, h, '#7d9ad8');
+    const level = y + h - 6 - Math.round(7 * (0.5 + 0.5 * Math.sin(t / 1400)));
+    rect(x + 20, y + 14, 18, 16, '#d8c49a'); rect(x + 26, y + 22, 5, 8, '#6a4a2c'); rect(x + 22, y + 17, 4, 4, '#3a5a9a');
+    for (let i = 0; i < 6; i++) rect(x + 18 + i, y + 13 - i, 22 - i * 2, 1, '#b83a2a');
+    rect(x, level, w, y + h - level, '#2a52b0');
+    for (let i = 0; i < w; i += 6) rect(x + ((i + (t / 120 | 0)) % w), level, 3, 1, '#9ab8f0');
   }
-  sw.addEventListener('click', () => set(!game));
-  set(false);
-  setTimeout(() => { if (!game) set(true); }, reduce ? 0 : 1400);
+  function picTraffic(t, x, y, w, h) {
+    rect(x, y, w, h, '#3c7a3c'); rect(x, y + 14, w, 14, '#555');
+    for (let i = 0; i < w + 8; i += 8) rect(x + ((i - (t / 40 | 0)) % (w + 8) + w + 8) % (w + 8) - 4, y + 21, 4, 1, '#e8e8a0');
+    rect(x + 6, y + 4, 10, 8, '#8a6a44'); rect(x + 40, y + 2, 12, 10, '#8a6a44'); rect(x + 30, y + 31, 14, 8, '#8a6a44');
+    const vx = x + ((t / 14 | 0) % (w + 14)) - 12;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    rect(vx, y + 16, 12, 6, '#d83a2a'); rect(vx + 8, y + 17, 3, 2, '#bfe0ff'); rect(vx + 1, y + 22, 2, 1, '#111'); rect(vx + 8, y + 22, 2, 1, '#111');
+    ctx.restore();
+    rect(x + w - 10, y + 29, 3, 3, '#e0a878'); rect(x + w - 11, y + 32, 5, 6, '#2a3a8a');
+  }
+  function picWeather(t, x, y, w, h) {
+    const flash = Math.sin(t / 90) > 0.93;
+    rect(x, y, w, h, flash ? '#c8d4f0' : '#5a7ac0');
+    rect(x, y + h - 10, w, 10, '#2a52b0'); rect(x + 14, y + h - 12, 30, 3, '#d8c48a'); rect(x + 20, y + h - 15, 18, 3, '#3c8a3c');
+    const bx = x + ((t / 60 | 0) % (w + 24)) - 20;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    rect(bx, y + 6, 18, 5, '#8fb4ff'); rect(bx + 4, y + 3, 9, 3, '#8fb4ff');
+    for (let i = 0; i < 4; i++) rect(bx + 2 + i * 4, y + 12 + ((t / 80 + i * 3) % 8 | 0), 1, 2, '#bfd4ff');
+    rect(x + 36, y + 9, 16, 5, '#7a7a7a'); rect(x + 40, y + 6, 8, 3, '#7a7a7a');
+    if (flash) { rect(x + 42, y + 14, 2, 4, '#ffffa0'); rect(x + 40, y + 18, 2, 4, '#ffffa0'); }
+    ctx.restore();
+  }
+  function drawNews(t) {
+    rect(0, 0, W, H, '#1b2d63'); rect(0, 58, W, 12, '#16244f');
+    for (let i = 4; i < W; i += 12) rect(i, 0, 1, 58, '#20356f');
+    const story = STORIES[(t / 7000 | 0) % STORIES.length];
+    rect(88, 8, 64, 46, '#e8e8e8'); story.pic(t, 90, 10, 60, 42);
+    // The reader: hair, face, blinking eyes, a mouth that moves while reading.
+    rect(28, 42, 34, 30, '#2b3a5a'); rect(26, 46, 38, 26, '#2b3a5a');
+    rect(41, 42, 8, 8, '#e8e8e8'); rect(44, 43, 2, 12, '#b82a20');
+    rect(42, 38, 6, 4, '#d09868');
+    rect(37, 24, 16, 15, '#e0a878'); rect(36, 21, 18, 5, '#3a2414'); rect(36, 24, 2, 7, '#3a2414'); rect(52, 24, 2, 7, '#3a2414');
+    const blink = (t % 3800) < 140;
+    rect(40, 29, 2, blink ? 1 : 2, '#2a1a10'); rect(48, 29, 2, blink ? 1 : 2, '#2a1a10');
+    const talk = Math.sin(t / 95) + Math.sin(t / 37) > 0.4;
+    rect(43, 34, 4, talk ? 2 : 1, '#7a2a2a');
+    // The desk.
+    rect(0, 70, W, 22, '#6a4a2c'); rect(0, 70, W, 2, '#8a6a44');
+    text('CH3', 8, 78, '#ffb54a', 2);
+    // Headline band and ticker.
+    rect(0, 92, W, 12, '#b82a20'); rect(0, 92, 22, 12, '#ffb54a'); text('NEWS', 3, 96, '#1b1208');
+    text(story.head, 26, 96, '#ffffff');
+    rect(0, 104, W, 16, '#0b0b14');
+    const tw = textWidth(TICKER), off = (t / 28) % tw;
+    text(TICKER + TICKER, 4 - off | 0, 110, '#ffb54a');
+  }
+
+  // GAME: the demo game Cartwright opens with. A figure runs the lanes; the ghost chases.
+  const PF = [
+    'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
+    'X..............................X',
+    'X..............................X',
+    'X.......XXXX........XXXX.......X',
+    'X..............................X',
+    'X..............................X',
+    'X..............................X',
+    'X.......XXXX........XXXX.......X',
+    'X..............................X',
+    'X..............................X',
+    'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'];
+  const FIGURE = ['...XX...','..XXXX..','...XX...','.XXXXXX.','X.XXXX.X','..XXXX..','..X..X..','.XX..XX.'];
+  const GHOST = ['..XXXX..','.XXXXXX.','XX.XX.XX','XX.XX.XX','XXXXXXXX','XXXXXXXX','XXXXXXXX','X.XX.XX.'];
+  const LX = [14, 76, 136], LY = [16, 44, 74];   // the open lanes between the walls
+  const node = (c, r) => ({ c, r, x: LX[c], y: LY[r] });
+  const near = n => [[1,0],[-1,0],[0,1],[0,-1]].map(([dc, dr]) => [n.c + dc, n.r + dr]).filter(([c, r]) => c >= 0 && c < 3 && r >= 0 && r < 3).map(([c, r]) => node(c, r));
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const game = { lives: 3, score: 0, pause: 0, over: 0, clock: 0 };
+  function home() {
+    game.p = { x: LX[0], y: LY[1], at: node(0, 1), prev: null, to: null };
+    game.g = { x: LX[2], y: LY[1], at: node(2, 1), prev: null, to: null };
+  }
+  home();
+  function choose(e, pick) {
+    let opts = near(e.at).filter(n => !(e.prev && n.c === e.prev.c && n.r === e.prev.r));
+    if (!opts.length) opts = near(e.at);
+    e.to = pick(opts);
+  }
+  function step(e, speed, dt, pick) {
+    let left = speed * dt;
+    while (left > 0) {
+      if (!e.to) choose(e, pick);
+      const d = Math.hypot(e.to.x - e.x, e.to.y - e.y);
+      if (d <= left) { e.x = e.to.x; e.y = e.to.y; left -= d; e.prev = e.at; e.at = e.to; e.to = null; }
+      else { e.x += (e.to.x - e.x) / d * left; e.y += (e.to.y - e.y) / d * left; left = 0; }
+    }
+  }
+  function sprite(rows, x, y, c) {
+    ctx.fillStyle = c;
+    rows.forEach((row, j) => { for (let i = 0; i < 8; i++) if (row[i] === 'X') ctx.fillRect((x | 0) + i, (y | 0) + j, 1, 1); });
+  }
+  function updateGame(dt) {
+    if (game.over > 0) { game.over -= dt; if (game.over <= 0) { game.lives = 3; game.score = 0; home(); } return; }
+    if (game.pause > 0) { game.pause -= dt; if (game.pause <= 0) home(); return; }
+    const { p, g } = game;
+    step(p, 0.042, dt, opts => Math.random() < 0.2 ? opts[Math.random() * opts.length | 0] : opts.reduce((a, b) => dist(b, g) > dist(a, g) ? b : a));
+    step(g, 0.039, dt, opts => opts.reduce((a, b) => dist(b, p) < dist(a, p) ? b : a));
+    game.clock += dt;
+    while (game.clock >= 1000) { game.clock -= 1000; game.score += 10; }
+    if (Math.abs(p.x - g.x) < 7 && Math.abs(p.y - g.y) < 7) {
+      game.lives -= 1;
+      if (game.lives <= 0) game.over = 2600; else game.pause = 900;
+    }
+  }
+  function drawGame() {
+    const hit = game.pause > 600;
+    rect(0, 0, W, H, hit ? '#5a1010' : '#000');
+    PF.forEach((row, r) => { for (let c = 0; c < 32; c++) if (row[c] === 'X') rect(c * 5, 4 + r * 8, 5, 8, '#2a2ab8'); });
+    if (!game.over) { sprite(FIGURE, game.p.x, game.p.y, '#e8e84a'); sprite(GHOST, game.g.x, game.g.y, '#d04848'); }
+    else text('GAME OVER', 80 - textWidth('GAME OVER', 2) / 2, 40, '#e8e8e8', 2);
+    for (let i = 0; i < game.lives; i++) rect(8 + i * 8, 102, 5, 5, '#e8e8e8');
+    const sc = String(game.score).padStart(6, '0');
+    text(sc, 80 - textWidth(sc, 2) / 2, 98, '#e8e8e8', 2);
+  }
+
+  // RADIO: the station's card, with level bars underneath.
+  const bars = new Array(20).fill(0);
+  function drawRadio(t, moving) {
+    const g = ctx.createRadialGradient(80, 52, 4, 80, 52, 110);
+    g.addColorStop(0, '#3a2412'); g.addColorStop(0.7, '#120a05');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const beat = Math.max(0, 1 - (t % 480) / 260);
+    for (let i = 0; i < bars.length; i++) {
+      const low = 1 - i / bars.length;
+      const target = moving ? Math.min(1, 0.22 + 0.25 * (0.5 + 0.5 * Math.sin(t / 310 + i * 0.9)) + 0.18 * Math.random() + 0.45 * beat * low) : 0.25 + 0.4 * low;
+      bars[i] = target > bars[i] ? target : bars[i] * 0.9 + target * 0.1;
+      const segs = Math.round(bars[i] * 7);
+      for (let s = 0; s < segs; s++) rect(10 + i * 7, 108 - s * 4, 5, 3, s >= 6 ? '#ff4b3a' : s >= 4 ? '#ffb54a' : '#59d1c2');
+    }
+  }
+
+  // The switch.
+  const buttons = [...sw.querySelectorAll('[role="radio"]')];
+  const NAMES = { tv: 'TV', game: 'GAME', radio: 'RADIO' };
+  let mode = 'tv', tuning = 0, raf = 0, last = 0, shown = true, auto = 0;
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min(100, t - (last || t));
+    if (dt >= 33 || !last) {
+      last = t;
+      if (tuning > 0) { tuning -= dt; drawSnow(); }
+      else if (mode === 'tv') drawNews(t);
+      else if (mode === 'game') { updateGame(dt); drawGame(); }
+      else drawRadio(t, true);
+    }
+    if (shown) raf = requestAnimationFrame(frame);
+  }
+  function still() {
+    // For anyone who asks for less motion: one picture per position, no animation.
+    if (mode === 'tv') drawNews(2000);
+    else if (mode === 'game') drawGame();
+    else drawRadio(0, false);
+  }
+  function set(pos, from) {
+    mode = pos;
+    sw.dataset.pos = pos; screen.dataset.mode = pos;
+    buttons.forEach(b => { const on = b.dataset.pos === pos; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    document.getElementById('hint').textContent = NAMES[pos];
+    if (from === 'user') clearTimeout(auto);
+    if (reduce) still(); else tuning = 260;
+  }
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => set(b.dataset.pos, 'user'));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = buttons[(i + d + buttons.length) % buttons.length];
+      n.focus(); set(n.dataset.pos, 'user');
+    });
+  });
+  if (reduce) { set('radio'); }
+  else {
+    set('tv'); tuning = 1200;
+    auto = setTimeout(() => set('radio'), 1400);
+    new IntersectionObserver(([e]) => {
+      shown = e.isIntersecting;
+      if (shown && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    }).observe(screen);
+    raf = requestAnimationFrame(frame);
+  }
 
   // Perth clock: which show would be on now.
   const shows = [...document.querySelectorAll('#shows-list li')];
