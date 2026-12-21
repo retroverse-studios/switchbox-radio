@@ -1,6 +1,6 @@
 # Switchbox Radio: the station.
 #
-# Plays the Third Voice songs with station IDs and ads between them, follows the
+# Plays the Third Voice and Two Voices songs with station IDs and ads between them, follows the
 # shows by Perth time, sends one MP3 stream to Icecast, and writes
 # now-playing.json for the landing page.
 #
@@ -30,15 +30,18 @@ machine = pl("songs-machine")
 worlds = pl("songs-worlds")
 classics = pl("songs-classics")
 seasons = pl("songs-seasons")
+chip = pl("songs-two-voices")                    # public-domain tunes on the console's sound chip
+chip_christmas = pl("songs-two-voices-christmas")
 
 def is_december() =
   time.local().month == 12
 end
 
 # Most of the day: our own games, with a few songs about the machine, the
-# worlds and the classics among them. In December, the Christmas songs too.
-everyday = random(weights=[8, 1, 1, 2], [games, machine, worlds, classics])
-december = random(weights=[8, 1, 1, 2, 1], [games, machine, worlds, classics, seasons])
+# worlds and the classics among them, and now and then a Two Voices tune.
+# In December, the Christmas songs and carols too.
+everyday = random(weights=[8, 1, 1, 2, 1], [games, machine, worlds, classics, chip])
+december = random(weights=[8, 1, 1, 2, 1, 1, 1], [games, machine, worlds, classics, chip, seasons, chip_christmas])
 music = fallback(track_sensitive=true, [switch([(is_december, december)]), everyday])
 
 # Cartridge Classics, 6-9pm: mostly classics and worlds, some of our own.
@@ -95,6 +98,7 @@ def item(m) =
     kind = m["kind"],
     title = m["title"],
     game = m["game"],
+    album = m["album"],
     link = m["link"],
     lyrics = m["lyrics"],
     image = m["image"],

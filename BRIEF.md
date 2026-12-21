@@ -104,6 +104,7 @@ Rules for the talk:
 ## Where things come from
 
 - **Songs:** only those Third Voice has released (stage "on game page" or "in album" in `third-voice/songs.json`), at their latest version. A sync step fetches them from the Third Voice site, so a new song or version reaches the station without a copy kept here.
+- **Two Voices:** public-domain tunes (sea shanties, nursery rhymes, music hall, marches, songs from around the world) played on the console's own sound chip by the [Two Voices](https://two-voices.retroverse.studio/) cartridges, now and then among the other songs. The list and the files come from the Listen section of the Two Voices site, so a new volume arrives when it is published there. The station's copies are levelled to the Third Voice songs' loudness. The Christmas volume plays only in December.
 - **Classic songs:** later, the released [Cartridge Classics](../cartridge-classics/BRIEF.md) songs, synced the same way from that project's site, with each song's riddle answer for the host to give.
 - **Voices:** Michael's Voicebox server, with its preset voices (US and UK English, no Australian). `tools/voicebox.py` calls it; the address goes in `.env` and the token in the environment, never in git. One profile per host, named "Radio — <Host>"; the server's other profiles are left alone. Send one request at a time, as the server's GPU is shared.
 - **Jingles:** Canturía, as for the songs.
@@ -128,11 +129,12 @@ The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles an
 9. **Now playing.** The page shows what is on and a Just played list, each item with its game's screenshot and links (see Now playing and Just played above).
 10. **One traffic report.** Traffic comes only from Keywick, the 1890s town in Dot & Dash, at the same times each day like a real local station.
 11. **The town report.** Lot & Block gives the news, not the traffic: a year-end report card read by the town clerk, floods on the way, fires and good news, all from the game's own rules. Each town is made up for the report, in one of the game's lands, and is never someone's game in progress.
+12. **Two sources of songs.** Third Voice, for the songs about the RetroVerse world (Michael's games, the classics, the seasons, the Cartridge Worlds), and Two Voices, for the authentic sound of the console playing tunes everyone knows. That completes the songs. Seasonal songs from either play only in their season.
 
 ## First steps
 
 1. Done (2026-12-18): the Voicebox server's API, and test clips in twelve voices.
 2. Done (2026-12-21): the station runs on this Mac in Docker, with all the released songs, the station IDs and the ads in stand-in voices, the shows by Perth time, and now-playing.json. See the README.
-3. The page reads now-playing.json and plays the stream.
+3. Done (2026-12-21): the page reads now-playing.json and plays the stream; until radio.retroverse.studio answers, it shows its sample.
 4. The VPS and radio.retroverse.studio.
 5. The real voices replace the stand-ins, and the hosts' links are written.

@@ -104,6 +104,10 @@ h1 { font: 800 clamp(3rem, 6.2vw, 4.8rem)/.92 var(--display); letter-spacing: -.
 .status { font-weight: 600; }
 .air { display: inline-block; font: 700 .7rem/1 var(--mono); letter-spacing: .14em; padding: 5px 8px; border-radius: 4px; margin-right: 8px; vertical-align: 2px; }
 .air.off { background: #3a2e25; color: var(--dim); }
+.air.on { background: var(--red); color: #fff; box-shadow: 0 0 12px rgba(255, 75, 58, .5); }
+.play:not(:disabled) { border-color: var(--amber); background: var(--amber); color: var(--night); cursor: pointer; }
+.play:not(:disabled):hover { background: var(--cream); }
+.play:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 
 /* Crawl */
 .crawl { overflow: hidden; background: #0b0908; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -116,9 +120,11 @@ h1 { font: 800 clamp(3rem, 6.2vw, 4.8rem)/.92 var(--display); letter-spacing: -.
 .sample { display: inline-block; font: 700 .62rem/1 var(--mono); letter-spacing: .14em; padding: 4px 6px; border-radius: 3px; border: 1px solid var(--teal); color: var(--teal); margin-right: 6px; vertical-align: 2px; }
 .np { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
 .np > * { min-width: 0; }
-.np img { image-rendering: pixelated; display: block; background: #000; }
+.np img { display: block; background: #000; }
+.np img[src^="img/"], .np img[src*="two-voices.retroverse.studio"] { image-rendering: pixelated; }   /* the console screenshots; paintings scale smoothly */
 .np-now { padding: 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--amber); box-shadow: 0 0 0 1px var(--amber), 0 0 40px rgba(255, 181, 74, .16); display: grid; gap: 18px; }
-.np-now img { width: 100%; height: auto; border-radius: 10px; }
+.np-now img { width: 100%; height: auto; aspect-ratio: 32 / 25; object-fit: cover; border-radius: 10px; }
+.played .empty { color: var(--dim); font-size: .92rem; padding: 10px 0; }
 .np-now .tag { font: 700 .68rem/1 var(--mono); letter-spacing: .16em; color: var(--night); background: var(--amber); display: inline-block; padding: 5px 7px; border-radius: 3px; margin: 0 0 10px; }
 .np-now h3 { font-size: 1.6rem; margin-bottom: 6px; }
 .np-game { margin: 0 0 14px; color: var(--dim); }

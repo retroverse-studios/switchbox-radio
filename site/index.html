@@ -76,10 +76,10 @@
 </div></header>
 
 <section class="player"><div class="wrap player-in">
-  <button class="play" type="button" disabled aria-label="Play (the station is not on air yet)"><span aria-hidden="true">▶</span></button>
+  <button class="play" id="play" type="button" disabled aria-label="Play (the station is not on air yet)"><span aria-hidden="true" id="play-icon">▶</span></button>
   <div class="player-text">
-    <p class="status"><span class="air off">OFF AIR</span> The station is being built.</p>
-    <p class="small">When it goes on air, the stream will be at <code>radio.retroverse.studio</code> and will play in a browser, in VLC and in radio apps. <span id="clock-line"></span></p>
+    <p class="status" id="status"><span class="air off">OFF AIR</span> The station is being built.</p>
+    <p class="small"><span id="air-note">When it goes on air, the stream will be at <code>radio.retroverse.studio</code> and will play in a browser, in VLC and in radio apps.</span> <span id="clock-line"></span></p>
   </div>
 </div></section>
 
@@ -100,9 +100,9 @@
 
 <section id="onair" class="block onair"><div class="wrap">
   <h2>Now playing</h2>
-  <p class="intro">Every song, ad and report comes with the game it is from. Hear something you like and its game is right here, with its lyrics and a way to play it. <span class="sample">SAMPLE</span> This is how it will look; the real list fills in once the station is on air.</p>
+  <p class="intro">Every song, ad and report comes with the game it is from. Hear something you like and its game is right here, with its lyrics and a way to play it. <span id="np-sample"><span class="sample">SAMPLE</span> This is how it will look; the real list fills in once the station is on air.</span></p>
   <div class="np">
-    <article class="np-now">
+    <article class="np-now" id="np-now">
       <img src="img/games/wake-diver.png" alt="Wake Diver: a diver on a line below a boat, beside a wreck on the sea floor" width="320" height="250">
       <div>
         <p class="tag">ON AIR · SONG</p>
@@ -113,7 +113,7 @@
     </article>
     <div class="np-list">
       <h3 class="np-head">Just played</h3>
-      <ol class="played">
+      <ol class="played" id="played">
         <li><img src="img/games/lot-and-block.png" alt="" width="96" height="64"><div><span class="kind">TOWN REPORT</span><b>Water rising, Crossing</b><a href="https://lot-and-block.retroverse.studio/">Lot &amp; Block</a></div></li>
         <li><img src="img/games/keepers-paddock.png" alt="" width="96" height="64"><div><span class="kind">AD</span><b>Steel fencing at the Paddock</b><a href="https://keepers.retroverse.studio/paddock/">Keepers: Paddock</a></div></li>
         <li><img src="img/games/dot-and-dash.png" alt="" width="96" height="64"><div><span class="kind">SONG</span><b>Mind the Dots</b><a href="https://dot-and-dash.retroverse.studio/">Dot &amp; Dash</a> · <a href="https://third-voice.retroverse.studio/lyrics-dot-and-dash.html">lyrics</a></div></li>
@@ -141,7 +141,7 @@
 <section id="between" class="block alt"><div class="wrap">
   <h2>Between the songs</h2>
   <div class="cards">
-    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
+    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. Now and then comes a tune everyone knows, a sea shanty or a music-hall song, played on the console's own sound chip by the <a href="https://two-voices.retroverse.studio/">Two Voices</a> cartridges; the carols wait for December. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
     <article class="card"><p class="tag">THE HOSTS</p><h3>They know what they are</h3><p>The hosts are made-up people with voices made by generative AI models. They will tell you so, now and then, usually with a joke. One of them hasn't had a coffee since last Tuesday. That is when they were recorded.</p></article>
     <article class="card"><p class="tag">THE ADS</p><h3>Nothing you can buy</h3><p>A saloon in the Cinder Basin, a spare tank for the deep, steel fencing for a twelve-thousand-dollar dinosaur. Every ad is for something that exists only inside a RetroVerse game. They sell nothing real, and there are no real ads.</p></article>
     <article class="card"><p class="tag">TRAFFIC &amp; WEATHER</p><h3>Reports from the worlds</h3><p>Traffic from the streets of Keywick, where the couriers race. Weather for the island colony: blue clouds bring rain, grey ones bring trouble. And the town report, where a clerk reads out a made-up town's report card and warns of floods.</p></article>
@@ -201,14 +201,14 @@
 <section id="made" class="block alt"><div class="wrap prose">
   <h2>How it's made</h2>
   <p>Nothing on Switchbox Radio is live, but it is meant to sound live. Every song, link, ad and report is recorded first. A small program on a server picks what plays next and follows the clock and the shows, and one stream goes out to everyone at once.</p>
-  <p>The songs come from Third Voice. The hosts' words are written from the games' own manuals and stories, and every fact about the console's history is checked before it is voiced. I listen to every clip before it goes on air.</p>
+  <p>The songs come from Third Voice, and the chip tunes from the Two Voices cartridges. The hosts' words are written from the games' own manuals and stories, and every fact about the console's history is checked before it is voiced. I listen to every clip before it goes on air.</p>
 </div></section>
 
 </main>
 
 <footer class="foot"><div class="wrap prose">
   <p><strong>Who made this, and how.</strong> I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert; the people who built the scene are. This station is made with the help of generative AI models: the scripts, the hosts' voices, the jingles and the songs. <a href="ai-use.html">How AI was used</a> says which parts the models made and how the work is checked, and <a href="journal.html">the journal</a> follows the station as it is made.</p>
-  <p>More: <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> · <a href="https://third-voice.retroverse.studio/">Third Voice</a> · <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> · the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a> · <a href="https://github.com/retroverse-studios/switchbox-radio">GitHub</a></p>
+  <p>More: <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> · <a href="https://third-voice.retroverse.studio/">Third Voice</a> · <a href="https://two-voices.retroverse.studio/">Two Voices</a> · <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> · the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a> · <a href="https://github.com/retroverse-studios/switchbox-radio">GitHub</a></p>
   <p>Words, recorded talk and jingles under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code under MIT. Every business, product and caller on air is made up. Atari and Atari 2600 are trademarks of their owner, who has no part in this station. Michael Borck · <a href="https://retroverse.studio/">RetroVerse Studios</a></p>
 </div></footer>
 
@@ -392,7 +392,8 @@
     const beat = Math.max(0, 1 - (t % 480) / 260);
     for (let i = 0; i < bars.length; i++) {
       const low = 1 - i / bars.length;
-      const target = moving ? Math.min(1, 0.22 + 0.25 * (0.5 + 0.5 * Math.sin(t / 310 + i * 0.9)) + 0.18 * Math.random() + 0.45 * beat * low) : 0.25 + 0.4 * low;
+      // Playing: the bars dance. Not playing: a slow, low swell, so the card still breathes.
+      const target = moving ? Math.min(1, 0.22 + 0.25 * (0.5 + 0.5 * Math.sin(t / 310 + i * 0.9)) + 0.18 * Math.random() + 0.45 * beat * low) : 0.16 + 0.16 * (0.5 + 0.5 * Math.sin(t / 900 - i * 0.45));
       bars[i] = target > bars[i] ? target : bars[i] * 0.9 + target * 0.1;
       const segs = Math.round(bars[i] * 7);
       for (let s = 0; s < segs; s++) rect(10 + i * 7, 108 - s * 4, 5, 3, s >= 6 ? '#ff4b3a' : s >= 4 ? '#ffb54a' : '#59d1c2');
@@ -402,6 +403,7 @@
   // The switch.
   const buttons = [...sw.querySelectorAll('[role="radio"]')];
   const NAMES = { tv: 'TV', game: 'GAME', radio: 'RADIO' };
+  let playing = false;
   let mode = 'tv', tuning = 0, raf = 0, last = 0, shown = true, auto = 0;
   function frame(t) {
     raf = 0;
@@ -411,7 +413,7 @@
       if (tuning > 0) { tuning -= dt; drawSnow(); }
       else if (mode === 'tv') drawNews(t);
       else if (mode === 'game') { updateGame(dt); drawGame(); }
-      else drawRadio(t, true);
+      else drawRadio(t, playing);
     }
     if (shown) raf = requestAnimationFrame(frame);
   }
@@ -426,7 +428,7 @@
     sw.dataset.pos = pos; screen.dataset.mode = pos;
     buttons.forEach(b => { const on = b.dataset.pos === pos; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     document.getElementById('hint').textContent = NAMES[pos];
-    if (from === 'user') clearTimeout(auto);
+    if (from === 'user') { clearTimeout(auto); if (pos === 'radio') document.dispatchEvent(new Event('switchbox-radio')); }
     if (reduce) still(); else tuning = 260;
   }
   buttons.forEach((b, i) => {
@@ -470,6 +472,110 @@
     document.getElementById('needle').style.left = `${6 + idx * 22}%`;
   }
   tick(); setInterval(tick, 30000);
+
+  // --- On air: the stream, and what is playing -----------------------------
+  // The station writes now-playing.json; Icecast serves it beside the stream.
+  // Until the station answers, the page keeps its sample and stays OFF AIR.
+  // For testing on this Mac: ?station=http://localhost:8000
+  const asked = new URLSearchParams(location.search).get('station') || '';
+  const BASE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(asked) ? asked : 'https://radio.retroverse.studio';
+  const playBtn = document.getElementById('play');
+  const playIcon = document.getElementById('play-icon');
+  const statusEl = document.getElementById('status');
+  const noteEl = document.getElementById('air-note');
+  const audio = new Audio();
+  audio.preload = 'none';
+  let onAir = false, seen = false, show = '', wanted = false;
+
+  const KIND = { song: 'SONG', ad: 'AD', id: 'STATION ID', 'traffic report': 'TRAFFIC', 'weather report': 'WEATHER', 'town report': 'TOWN REPORT', 'public notice': 'PUBLIC NOTICE', classifieds: 'CLASSIFIEDS' };
+  const kindOf = it => KIND[it.kind] || String(it.kind || '').toUpperCase();
+  const safe = u => /^https:\/\//.test(u || '') ? u : '';
+  const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids.filter(k => k != null && k !== '')); return e; };
+  const gameLine = it => it.game === 'Two Voices' && it.album ? `Two Voices · ${it.album}` : (it.game || '');
+  const linkText = it => /third-voice\.retroverse\.studio/.test(it.link || '') ? 'More songs' : 'Play the game';
+
+  function renderNow(it) {
+    const box = document.getElementById('np-now');
+    const links = el('p', { className: 'np-links' });
+    if (safe(it.link) && it.game !== 'Switchbox Radio') links.append(el('a', { href: it.link, textContent: linkText(it) }));
+    if (safe(it.lyrics)) links.append(el('a', { href: it.lyrics, textContent: 'Lyrics' }));
+    const game = gameLine(it);
+    box.replaceChildren(
+      el('img', { src: safe(it.image) || 'favicon.svg', alt: game ? `${game}` : '', width: 320, height: 250 }),
+      el('div', {},
+        el('p', { className: 'tag', textContent: `ON AIR · ${kindOf(it)}` }),
+        el('h3', { textContent: it.title || '' }),
+        el('p', { className: 'np-game' }, game ? el('b', { textContent: game }) : '', it.about ? (game ? ' · ' : '') + it.about : ''),
+        links.childElementCount ? links : ''));
+  }
+  function renderPlayed(list) {
+    const ol = document.getElementById('played');
+    if (!list.length) { ol.replaceChildren(el('li', { className: 'empty', textContent: 'The list fills in as the station plays.' })); return; }
+    ol.replaceChildren(...list.slice(0, 10).map(it => {
+      const game = gameLine(it);
+      const div = el('div', {}, el('span', { className: 'kind', textContent: kindOf(it) }), el('b', { textContent: it.title || '' }));
+      if (game) div.append(safe(it.link) && it.game !== 'Switchbox Radio' ? el('a', { href: it.link, textContent: game }) : game);
+      if (safe(it.lyrics)) div.append(' · ', el('a', { href: it.lyrics, textContent: 'lyrics' }));
+      return el('li', {}, el('img', { src: safe(it.image) || 'favicon.svg', alt: '', width: 96, height: 64, loading: 'lazy' }), div);
+    }));
+  }
+  function setStatus() {
+    if (!onAir) {
+      playBtn.disabled = true;
+      if (!seen) return;   // never on air yet: keep "The station is being built."
+      statusEl.replaceChildren(el('span', { className: 'air off', textContent: 'OFF AIR' }), ' The station is off air just now.');
+      playBtn.disabled = true; playBtn.setAttribute('aria-label', 'Play (the station is off air)');
+      return;
+    }
+    statusEl.replaceChildren(el('span', { className: 'air on', textContent: 'ON AIR' }), ` ${show}`);
+    playBtn.disabled = false;
+    playBtn.setAttribute('aria-label', playing ? 'Stop' : 'Play the station');
+    playIcon.textContent = playing ? '■' : '▶';
+    noteEl.replaceChildren('Also in VLC and radio apps: ', el('code', { textContent: `${BASE.replace(/^https?:\/\//, '')}/live` }), '.');
+  }
+  async function poll() {
+    if (document.hidden && onAir) return;
+    try {
+      const r = await fetch(`${BASE}/np/now-playing.json`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      // A file far older than any song means the station has stopped.
+      if (!d.now || Date.now() / 1000 - d.now.started > 1200) throw new Error('stale');
+      onAir = seen = true; show = d.show || '';
+      document.getElementById('np-sample').hidden = true;
+      renderNow(d.now); renderPlayed(d.played || []);
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: d.now.title || 'Switchbox Radio', artist: gameLine(d.now) || 'Switchbox Radio', album: 'Switchbox Radio',
+          artwork: safe(d.now.image) ? [{ src: d.now.image }] : [] });
+      }
+    } catch (e) {
+      if (onAir) { onAir = false; stop(); }
+    }
+    setStatus();
+  }
+  function start() {
+    if (!onAir) return;
+    wanted = true;
+    audio.src = `${BASE}/live`;
+    audio.play().catch(() => { wanted = false; playing = false; setStatus(); });
+  }
+  function stop() {
+    wanted = false; playing = false;
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    setStatus();
+  }
+  audio.addEventListener('playing', () => { playing = true; setStatus(); });
+  audio.addEventListener('waiting', () => { if (wanted) { statusEl.replaceChildren(el('span', { className: 'air on', textContent: 'ON AIR' }), ' Tuning in…'); } });
+  audio.addEventListener('error', () => { if (wanted) stop(); });
+  playBtn.addEventListener('click', () => (playing || wanted) ? stop() : start());
+  document.addEventListener('switchbox-radio', () => { if (onAir && !playing && !wanted) start(); });
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.setActionHandler('play', start);
+    navigator.mediaSession.setActionHandler('pause', stop);
+    navigator.mediaSession.setActionHandler('stop', stop);
+  }
+  poll(); setInterval(poll, 10000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 })();
 </script>
 </body>
