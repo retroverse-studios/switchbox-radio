@@ -1,0 +1,18 @@
+# On the server, Icecast sits behind the server's Caddy container instead of
+# on a local port: Caddy gives it HTTPS and passes the stream through.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d --build
+#
+# The Caddy site block needs `flush_interval -1`, so the stream is passed on
+# as it arrives rather than buffered.
+
+services:
+  icecast:
+    ports: !reset []
+    networks:
+      - default
+      - caddy_default
+
+networks:
+  caddy_default:
+    external: true

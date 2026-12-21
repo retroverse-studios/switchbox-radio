@@ -19,7 +19,7 @@
 
 <header class="hero"><div class="wrap hero-grid">
   <div class="hero-text">
-    <p class="kicker">Internet radio · Perth time · always on soon</p>
+    <p class="kicker">Internet radio · Perth time · always on</p>
     <h1>Switchbox<br>Radio</h1>
     <p class="lede">Songs and stories from the RetroVerse games. A song for every game, hosts who know exactly what they are, and ads for things you can only buy inside a cartridge.</p>
     <div class="dial" aria-hidden="true">
@@ -78,8 +78,8 @@
 <section class="player"><div class="wrap player-in">
   <button class="play" id="play" type="button" disabled aria-label="Play (the station is not on air yet)"><span aria-hidden="true" id="play-icon">▶</span></button>
   <div class="player-text">
-    <p class="status" id="status"><span class="air off">OFF AIR</span> The station is being built.</p>
-    <p class="small"><span id="air-note">When it goes on air, the stream will be at <code>radio.retroverse.studio</code> and will play in a browser, in VLC and in radio apps.</span> <span id="clock-line"></span></p>
+    <p class="status" id="status"><span class="air off">OFF AIR</span> Tuning in…</p>
+    <p class="small"><span id="air-note">The stream is at <code>radio.retroverse.studio/live</code> and plays in a browser, in VLC and in radio apps.</span> <span id="clock-line"></span></p>
   </div>
 </div></section>
 
@@ -100,7 +100,7 @@
 
 <section id="onair" class="block onair"><div class="wrap">
   <h2>Now playing</h2>
-  <p class="intro">Every song, ad and report comes with the game it is from. Hear something you like and its game is right here, with its lyrics and a way to play it. <span id="np-sample"><span class="sample">SAMPLE</span> This is how it will look; the real list fills in once the station is on air.</span></p>
+  <p class="intro">Every song, ad and report comes with the game it is from. Hear something you like and its game is right here, with its lyrics and a way to play it. <span id="np-sample"><span class="sample">SAMPLE</span> This is how it looks; the real list appears while the station is on air.</span></p>
   <div class="np">
     <article class="np-now" id="np-now">
       <img src="img/games/wake-diver.png" alt="Wake Diver: a diver on a line below a boat, beside a wreck on the sea floor" width="320" height="250">
@@ -485,7 +485,7 @@
   const noteEl = document.getElementById('air-note');
   const audio = new Audio();
   audio.preload = 'none';
-  let onAir = false, seen = false, show = '', wanted = false;
+  let onAir = false, show = '', wanted = false;
 
   const KIND = { song: 'SONG', ad: 'AD', id: 'STATION ID', 'traffic report': 'TRAFFIC', 'weather report': 'WEATHER', 'town report': 'TOWN REPORT', 'public notice': 'PUBLIC NOTICE', classifieds: 'CLASSIFIEDS' };
   const kindOf = it => KIND[it.kind] || String(it.kind || '').toUpperCase();
@@ -522,7 +522,6 @@
   function setStatus() {
     if (!onAir) {
       playBtn.disabled = true;
-      if (!seen) return;   // never on air yet: keep "The station is being built."
       statusEl.replaceChildren(el('span', { className: 'air off', textContent: 'OFF AIR' }), ' The station is off air just now.');
       playBtn.disabled = true; playBtn.setAttribute('aria-label', 'Play (the station is off air)');
       return;
@@ -531,7 +530,7 @@
     playBtn.disabled = false;
     playBtn.setAttribute('aria-label', playing ? 'Stop' : 'Play the station');
     playIcon.textContent = playing ? '■' : '▶';
-    noteEl.replaceChildren('Also in VLC and radio apps: ', el('code', { textContent: `${BASE.replace(/^https?:\/\//, '')}/live` }), '.');
+    noteEl.replaceChildren('Songs only for now: the hosts, ads and reports join as they are voiced. Also in VLC and radio apps: ', el('code', { textContent: `${BASE.replace(/^https?:\/\//, '')}/live` }), '.');
   }
   async function poll() {
     if (document.hidden && onAir) return;
@@ -541,7 +540,7 @@
       const d = await r.json();
       // A file far older than any song means the station has stopped.
       if (!d.now || Date.now() / 1000 - d.now.started > 1200) throw new Error('stale');
-      onAir = seen = true; show = d.show || '';
+      onAir = true; show = d.show || '';
       document.getElementById('np-sample').hidden = true;
       renderNow(d.now); renderPlayed(d.played || []);
       if ('mediaSession' in navigator) {

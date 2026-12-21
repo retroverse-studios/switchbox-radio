@@ -19,6 +19,19 @@ Listen at http://localhost:8000/live, in a browser or VLC. What is on now, and t
 
 To see the landing page with the station on this Mac, open `site/index.html?station=http://localhost:8000` in a browser: the play button, Now playing and Just played then use the local station. Without that, the page uses radio.retroverse.studio, and while that does not answer it shows its sample and stays OFF AIR.
 
+## On the server
+
+The station runs the same way on the server, behind its Caddy, at https://radio.retroverse.studio/live, and the landing page plays it from there. The server's own `station/.env` holds its passwords. `station/docker-compose.vps.yml` puts Icecast on Caddy's network instead of a local port, and Caddy's site block for the address uses `flush_interval -1`, so the stream is passed on as it arrives.
+
+To send new songs (after `tools/sync_songs.py`) or approved clips:
+
+```
+SWITCHBOX_DEPLOY=host:path tools/deploy.sh            # station files and songs
+SWITCHBOX_DEPLOY=host:path tools/deploy.sh --clips    # and the clips
+```
+
+The station picks up new playlists by itself. A change to `radio.liq` or the compose files needs `docker compose -f docker-compose.yml -f docker-compose.vps.yml up -d --build` on the server.
+
 ## Who made this, and how
 
 I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert; the people who built the scene are. This station is being made with the help of generative AI models. [`AI-USE.md`](AI-USE.md) says which parts and how the work is checked.

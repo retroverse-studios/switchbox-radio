@@ -136,5 +136,5 @@ The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles an
 1. Done (2026-12-18): the Voicebox server's API, and test clips in twelve voices.
 2. Done (2026-12-21): the station runs on this Mac in Docker, with all the released songs, the station IDs and the ads in stand-in voices, the shows by Perth time, and now-playing.json. See the README.
 3. Done (2026-12-21): the page reads now-playing.json and plays the stream; until radio.retroverse.studio answers, it shows its sample.
-4. The VPS and radio.retroverse.studio.
+4. Done (2026-12-22): on the VPS at radio.retroverse.studio, songs only; the landing page plays it. The station IDs, ads and reports go on as Michael approves them.
 5. The real voices replace the stand-ins, and the hosts' links are written.
