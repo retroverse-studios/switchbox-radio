@@ -444,13 +444,14 @@ Sources: `mind-the-walls/docs/ideas.md`, `nine-rooms/README.md`, `LYRICS.md`.
 
 Ads and spots that join two worlds or belong to the station:
 
-1. **Traffic report from Keywick:** Pronto's red van on Quayside, a slow lorry in the Works, Sergeant Hale counting.
-2. **Weather from the Island colony:** blue cloud for rain, grey and flickering for a storm, "mend what it leaves".
-3. **The Long Haul news**, read eleven days late: "This just in, some time ago."
-4. **Classifieds night:** three items from three games, such as a lighthouse lens, a lightly used shovel and the payroll of 1899.
-5. **The Switchbox shopping channel** [new]: a breathless host sells one thing from every world in a minute, and none of them can be shipped.
-6. **Public notices hour:** Marshal Harlan, Sergeant Hale, the counter from County Seat and the walls from Mind the Walls, one after another.
-7. **Station sponsor tags:** "This time check is brought to you by Brightwater fuel. Prices accurate as of eleven days ago."
+1. **Traffic report from Keywick:** Pronto's red van on Quayside, a slow lorry in the Works, Sergeant Hale counting. The only traffic report on the station.
+2. **The town report from Lot & Block:** the town clerk reads a made-up town's year-end report card, warns of floods, and passes on the good news. It is the station's news from Lot & Block, never someone's game in progress. First two in `scripts/ads/batch-02.md`.
+3. **Weather from the Island colony:** blue cloud for rain, grey and flickering for a storm, "mend what it leaves".
+4. **The Long Haul news**, read eleven days late: "This just in, some time ago."
+5. **Classifieds night:** three items from three games, such as a lighthouse lens, a lightly used shovel and the payroll of 1899.
+6. **The Switchbox shopping channel** [new]: a breathless host sells one thing from every world in a minute, and none of them can be shipped.
+7. **Public notices hour:** Marshal Harlan, Sergeant Hale, the counter from County Seat and the walls from Mind the Walls, one after another.
+8. **Station sponsor tags:** "This time check is brought to you by Brightwater fuel. Prices accurate as of eleven days ago."
 
 ## Next
 

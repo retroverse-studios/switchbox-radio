@@ -19,6 +19,7 @@ Check the facts before they are recorded: what the box was called, how it was wi
 
 - A stream address that plays in a browser, in VLC, and in radio apps.
 - A landing page with a player, what is on now, the shows and their times, the hosts, why the station is called Switchbox, and the AI statement.
+- On that page, **Now playing** and **Just played**: the song, ad or report on air, and the last ten before it. Each shows its game with a small screenshot and links: play the game, read the lyrics, or visit its Cartridge World. A listener who hears something they like can find it after it has finished.
 - Later, a listing in free directories such as radio-browser.info.
 
 ## How it works
@@ -29,6 +30,12 @@ Check the facts before they are recorded: what the box was called, how it was wi
 | **Icecast** | Takes that one stream and sends a copy to each listener; reports what is playing as JSON | VPS |
 | **Clip tools** | Turn written scripts into voiced clips on the Voicebox server, and jingles with Canturía | Michael's own computers |
 | **Landing page** | Plain HTML on GitHub Pages, with the landing kit for documents | GitHub Pages |
+
+### Now playing and Just played
+
+Icecast passes only one line of text with the stream, such as the song's title. The page needs more, so every clip and song gets a small label when it is made: its kind (song, ad, traffic, weather, town report, news, host), its title, its game, a screenshot, and its links. When a clip starts, Liquidsoap writes a small `now-playing.json` with the label and the last ten before it. Caddy serves that file beside the stream, and the page reads it every few seconds. Phones show the same title and game on the lock screen.
+
+The hosts can point at it: "Want the game that song came from? It's on the station page."
 
 Icecast comes with its own status page, but it is a plain list of streams. It is not a landing page, so the landing page lives on GitHub Pages like every other RetroVerse site, and its player points at the stream on the VPS.
 
@@ -113,8 +120,14 @@ The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles an
 4. **Shows.** Four with a host: Breakfast, Afternoon, Cartridge Classics and Late night. Test Pattern (2–6am) has no host, so the station runs 24 hours (see Shows above). The hosts' names, voices and manners are still to be chosen, once the Voicebox voices are known.
 5. **Format.** MP3 at 128 kbps, one stream.
 6. **AI on air.** One station ID in the rotation says, in a sentence, that the station is made with generative AI models, and points to the landing page. The hosts also break the fourth wall now and then, in fun.
-8. **Parody ads.** About two an hour, for made-up businesses inside the RetroVerse games, never real ones.
 7. **Hearing clips.** A local listening page, batch by batch: each clip with its script and the sources for its facts. Michael plays each clip and marks it pass or redo. Every 2600 fact is checked before the clip is voiced. Only passed clips go to the VPS.
+8. **Parody ads.** About two an hour, for made-up businesses inside the RetroVerse games, never real ones.
+
+## Decisions (2026-12-21)
+
+9. **Now playing.** The page shows what is on and a Just played list, each item with its game's screenshot and links (see Now playing and Just played above).
+10. **One traffic report.** Traffic comes only from Keywick, the 1890s town in Dot & Dash, at the same times each day like a real local station.
+11. **The town report.** Lot & Block gives the news, not the traffic: a year-end report card read by the town clerk, floods on the way, fires and good news, all from the game's own rules. Each town is made up for the report, in one of the game's lands, and is never someone's game in progress.
 
 ## First steps
 
