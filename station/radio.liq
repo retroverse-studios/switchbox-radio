@@ -47,8 +47,9 @@ everyday = random(weights=[8, 1, 1, 2, 1, 1], [games, machine, worlds, classics,
 december = random(weights=[16, 2, 2, 4, 2, 2, 2, 2, 1], [games, machine, worlds, classics, chip, seasons, chip_christmas, atari, atari_seasons])
 music = fallback(track_sensitive=true, [switch([(is_december, december)]), everyday])
 
-# Cartridge Classics, 6-9pm: mostly classics and worlds, some of our own.
-classics_mix = random(weights=[4, 2, 1], [classics, worlds, games])
+# Cartridge Classics, 6-9pm: mostly classics and worlds, some of our own, and
+# about one song in fifteen Through the Atari, as in the other shows.
+classics_mix = random(weights=[8, 4, 2, 1], [classics, worlds, games, atari])
 
 # --- Between the songs ---------------------------------------------------
 

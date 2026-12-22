@@ -51,3 +51,9 @@ The page can now play the station and show what is on. The play button plays the
 **Through the Atari.** Song to Atari can now play a recording the way the console can, in 16 levels of volume. When Michael heard it he thought of the station: the song as it was made, the same song through the Atari, and the tunes on the Two Voices cartridges. He decided that Two Voices stays as it is, since it works because people know the songs. The Third Voice songs get the new version. Listeners have to be able to tell the sounds apart, and the hosts have to be able to talk about them. So each song's label now says how it sounds, the page shows it, and `scripts/sounds.md` has first lines for the hosts. Third Voice makes and keeps the files; `tools/sync_songs.py` reads its list. Until Third Voice publishes them, the sync finds none and the station plays as before. About one song in fourteen will be Through the Atari.
 
 **The Two Voices list had gone quiet.** The Two Voices site got a tab for each cartridge today, and the sync, which read the old layout, found no songs in the new one. The next sync would have written an empty list and taken all the chip tunes off the air. It now reads the new layout, where there are 71 songs, 31 more than the station has. It also checks its count against the page and stops, writing nothing, if they differ.
+
+**A review of the page.** Michael asked for suggestions and then for all of them to be done.
+
+- The page said a Through the Atari song plays about once an hour, but the model had left them out of the Cartridge Classics show, so none played from 6 to 9 pm. They are in it now, about one song in fifteen.
+- The page promised hosts and ads that are not on air yet. It now says that the songs are on air and the rest is on its way.
+- A shared link now has a picture, `site/share.png`. It is a shot of the top of the page.

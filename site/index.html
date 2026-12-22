@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Switchbox Radio: songs and stories from the RetroVerse games</title>
-<meta name="description" content="An internet radio station for RetroVerse Studios' Atari 2600 games: a song for every game, hosts who know they are made, and ads for things you can only buy inside the games.">
+<title>Switchbox Radio: songs from the RetroVerse games</title>
+<meta name="description" content="An internet radio station for RetroVerse Studios' Atari 2600 games: a song for every game, day and night, and tunes from the console's own sound chip. Hosts are on their way.">
 <meta property="og:title" content="Switchbox Radio">
-<meta property="og:description" content="Songs and stories from the RetroVerse games. Flip the switch from TV to GAME.">
+<meta property="og:description" content="A song for every RetroVerse game, day and night, and tunes from the Atari 2600's own sound chip.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://switchbox-radio.retroverse.studio/">
+<meta property="og:image" content="https://switchbox-radio.retroverse.studio/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Switchbox Radio, on an old television above a switch box set to RADIO">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -21,7 +28,7 @@
   <div class="hero-text">
     <p class="kicker">Internet radio · Perth time · always on</p>
     <h1>Switchbox<br>Radio</h1>
-    <p class="lede">Songs and stories from the RetroVerse games. A song for every game, hosts who know exactly what they are, and ads for things you can only buy inside a cartridge.</p>
+    <p class="lede">A song for every game, day and night, with tunes from the console's own sound chip. Hosts who know exactly what they are, and ads for things you can only buy inside a cartridge, are on their way.</p>
     <div class="dial" aria-hidden="true">
       <div class="scale"><span>BREAKFAST</span><span>AFTERNOON</span><span>CLASSICS</span><span>LATE</span><span>TEST</span></div>
       <div class="needle" id="needle"></div>
@@ -100,7 +107,7 @@
 
 <section id="onair" class="block onair"><div class="wrap">
   <h2>Now playing</h2>
-  <p class="intro">Every song, ad and report comes with the game it is from. Hear something you like and its game is right here, with its lyrics and a way to play it. <span id="np-sample"><span class="sample">SAMPLE</span> This is how it looks; the real list appears while the station is on air.</span></p>
+  <p class="intro">Every song comes with the game it is from. Hear something you like and its game is right here, with its lyrics and a way to play it. <span id="np-sample"><span class="sample">SAMPLE</span> This is how it looks; the real list appears while the station is on air.</span></p>
   <div class="np">
     <article class="np-now" id="np-now">
       <img src="img/games/wake-diver.png" alt="Wake Diver: a diver on a line below a boat, beside a wreck on the sea floor" width="320" height="250">
@@ -127,7 +134,7 @@
 
 <section id="shows" class="block"><div class="wrap">
   <h2>On the dial</h2>
-  <p class="intro">Five shows and an hour of plain music, every day, in Perth time (AWST). Each show has its own host and its own manner. The station never stops; overnight, the test pattern keeps it company.</p>
+  <p class="intro">Five shows and an hour of plain music, every day, in Perth time (AWST). For now they are songs only. Each will have its own host and its own manner. The station never stops; overnight, the test pattern keeps it company.</p>
   <ol class="shows" id="shows-list">
     <li data-from="6" data-to="10"><span class="t">6–10 am</span><h3>Breakfast</h3><p>Bright. Time checks, short facts, and the traffic from Keywick.</p></li>
     <li data-from="10" data-to="12"><span class="t">10 am–12</span><h3>Music</h3><p>Songs and station IDs. Nobody talks.</p></li>
@@ -140,6 +147,7 @@
 
 <section id="between" class="block alt"><div class="wrap">
   <h2>Between the songs</h2>
+  <p class="intro">The songs are on air now. The rest is being written and voiced, and joins as it is ready.</p>
   <div class="cards">
     <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. Now and then comes a tune everyone knows, a sea shanty or a music-hall song, played on the console's own sound chip by the <a href="https://two-voices.retroverse.studio/">Two Voices</a> cartridges; the carols wait for December. About once an hour a Third Voice song is played <a href="https://third-voice.retroverse.studio/#through-the-atari">Through the Atari</a>, squeezed into the console's 16 levels of volume, and Now playing says so. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
     <article class="card"><p class="tag">THE HOSTS</p><h3>They know what they are</h3><p>The hosts are made-up people with voices made by generative AI models. They will tell you so, now and then, usually with a joke. One of them hasn't had a coffee since last Tuesday. That is when they were recorded.</p></article>
@@ -152,7 +160,7 @@
 
 <section id="news" class="block"><div class="wrap">
   <h2>The Keepers report</h2>
-  <p class="intro">News from the places the Keepers keep open, read on the hour by whoever is on air.</p>
+  <p class="intro">News from the places the Keepers keep open, to be read on the hour once the hosts arrive.</p>
   <ul class="news">
     <li><span class="where">THE ARCADE · 1981</span>Children arriving with three to seven quarters each. The landlord reminds everyone that the rent goes up in January.</li>
     <li><span class="where">THE JUNCTION · 1890s</span>Coal to the port pays two hundred dollars a wagon. The bank says it is very willing to lend.</li>
