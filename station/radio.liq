@@ -32,16 +32,19 @@ classics = pl("songs-classics")
 seasons = pl("songs-seasons")
 chip = pl("songs-two-voices")                    # public-domain tunes on the console's sound chip
 chip_christmas = pl("songs-two-voices-christmas")
+atari = pl("songs-atari")                       # Third Voice songs Through the Atari: 16 levels of volume
+atari_seasons = pl("songs-atari-seasons")
 
 def is_december() =
   time.local().month == 12
 end
 
 # Most of the day: our own games, with a few songs about the machine, the
-# worlds and the classics among them, and now and then a Two Voices tune.
+# worlds and the classics among them, and now and then a Two Voices tune. About
+# one song in fourteen, an hour or so apart, is played Through the Atari.
 # In December, the Christmas songs and carols too.
-everyday = random(weights=[8, 1, 1, 2, 1], [games, machine, worlds, classics, chip])
-december = random(weights=[8, 1, 1, 2, 1, 1, 1], [games, machine, worlds, classics, chip, seasons, chip_christmas])
+everyday = random(weights=[8, 1, 1, 2, 1, 1], [games, machine, worlds, classics, chip, atari])
+december = random(weights=[16, 2, 2, 4, 2, 2, 2, 2, 1], [games, machine, worlds, classics, chip, seasons, chip_christmas, atari, atari_seasons])
 music = fallback(track_sensitive=true, [switch([(is_december, december)]), everyday])
 
 # Cartridge Classics, 6-9pm: mostly classics and worlds, some of our own.
@@ -96,6 +99,7 @@ history = ref([])
 def item(m) =
   {
     kind = m["kind"],
+    sound = m["sound"],             # how a song sounds: original, atari or chip
     title = m["title"],
     game = m["game"],
     album = m["album"],

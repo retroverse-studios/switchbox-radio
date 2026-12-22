@@ -1,13 +1,15 @@
 """Fetch the released songs and write the station's song playlists.
 
-Two sources, both read from what is already published, so a new song or a new
+Three kinds, all read from what is already published, so a new song or a new
 version reaches the station on the next sync. Nothing is copied by hand.
 
 - Third Voice: songs about the RetroVerse games, the classics, the worlds, the
   machine and the seasons. The list is the Third Voice repo's songs.json and
   the files are on the Third Voice site.
+- Through the Atari: the same Third Voice songs as the console can play a
+  recording. The list is atari/atari.json on the Third Voice site.
 - Two Voices: public-domain tunes played on the console's own sound chip, one
-  volume per cartridge. The list is the Listen section of the Two Voices site,
+  volume per cartridge. The list is the Cartridges section of the Two Voices site,
   and so are the files. The station's copies are levelled to the Third Voice
   songs' loudness (about -14 LUFS), since the cartridge recordings are quieter.
 
@@ -19,6 +21,9 @@ per album, each line carrying the song's label for the page:
 
     annotate:kind="song",title="Pole Ten",game="Last Spur",...:/media/songs/last-spur/pole-ten.mp3
 
+Every song's label says how it sounds, for the page and for the hosts' links:
+sound="original", "atari" (Through the Atari) or "chip" (Two Voices).
+
 The paths in the playlists are the paths inside the Liquidsoap container,
 where media/ is mounted at /media.
 """
@@ -26,10 +31,12 @@ where media/ is mounted at /media.
 import argparse
 import html
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -37,6 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MEDIA = ROOT / "media"
 SONGS_JSON = "https://raw.githubusercontent.com/retroverse-studios/third-voice/main/songs.json"
 SITE = "https://third-voice.retroverse.studio"
+ATARI = os.environ.get("THIRD_VOICE_ATARI", f"{SITE}/atari")     # another address, to try songs before they are out
 TWO_VOICES = "https://two-voices.retroverse.studio"
 IN_CONTAINER = "/media"
 
@@ -79,6 +87,7 @@ def label(song, image):
     game, link = ALBUM_LINKS.get(album, (song.get("game") or "", song.get("page") or ""))
     lab = {
         "kind": "song",
+        "sound": "original",
         "title": song["title"],
         "game": game,
         # Radio apps show "artist - title", so the game goes in artist.
@@ -110,23 +119,24 @@ def level(data, dest):
                         "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "128k", str(dest)], check=True)
 
 
+def plain(text):
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+
+
 def two_voices_songs():
-    """The songs in the Listen section of the Two Voices site, volume by volume."""
+    """The songs on the Two Voices site, volume by volume: a panel for each
+    cartridge, with its name and a folded entry for each song."""
     page = fetch(f"{TWO_VOICES}/").decode("utf-8")
-    listen = page[page.index('id="listen"'):]
-    listen = listen[:listen.index("</section>")]
-    songs, volume = [], None
-    for m in re.finditer(r'<h3 class="vol-head">(.*?)</h3>|<li><b>(.*?)</b><span>(.*?)</span><audio[^>]*src="audio/([a-z0-9-]+)/([^"]+\.mp3)"', listen, re.S):
-        if m.group(1) is not None:
-            volume = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
-            continue
-        songs.append({
-            "title": html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip(),
-            "about": html.unescape(re.sub(r"<[^>]+>", "", m.group(3))).strip(),
-            "volume": volume,
-            "slug": m.group(4),
-            "file": m.group(5),
-        })
+    songs = []
+    for panel in re.split(r'(?=<div class="cart" role="tabpanel")', page)[1:]:
+        volume = plain(re.search(r"<h3>(.*?)</h3>", panel, re.S).group(1))
+        for m in re.finditer(r'<b>([^<]*)</b></summary><p>(.*?)</p><audio[^>]*src="audio/([a-z0-9-]+)/([^"]+\.mp3)"', panel, re.S):
+            songs.append({"title": plain(m.group(1)), "about": plain(m.group(2)), "volume": volume,
+                          "slug": m.group(3), "file": m.group(4)})
+    # If the page's layout changes, say so: an empty list would take these songs off the air
+    if len(songs) != page.count('src="audio/') or not songs:
+        sys.exit(f"read {len(songs)} of the {page.count('src=\"audio/')} songs on the Two Voices site: "
+                 "its page has changed, so two_voices_songs() needs to change too. Nothing was written.")
     return songs
 
 
@@ -155,6 +165,7 @@ def sync_two_voices(state, args):
                 images[s["slug"]] = ""
         lab = {
             "kind": "song",
+            "sound": "chip",
             "title": s["title"],
             "game": "Two Voices",
             "artist": "Two Voices",
@@ -170,6 +181,36 @@ def sync_two_voices(state, args):
     return everyday, christmas, fetched
 
 
+def sync_atari(released, labels, state, args):
+    """The Third Voice songs that have a Through the Atari version: (everyday lines,
+    seasonal lines, how many were fetched). None until Third Voice has published them."""
+    try:
+        listed = json.loads(fetch(f"{ATARI}/atari.json"))
+    except urllib.error.HTTPError as err:
+        if err.code != 404:
+            raise
+        listed = {}
+    print(f"{len(listed)} songs Through the Atari")
+    everyday, seasonal, fetched = [], [], 0
+    for s in released:
+        one = listed.get(s["slug"])
+        if not one:
+            continue
+        dest, key = MEDIA / "songs" / "atari" / one["file"], f"atari/{s['slug']}"
+        if not dest.exists() or state.get(key) != one["made"]:
+            print(f"  fetch atari/{one['file']}")
+            if not args.dry_run:
+                data = fetch(f"{ATARI}/{one['file']}")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
+                state[key] = one["made"]
+                fetched += 1
+        lab = {**labels[s["slug"]], "sound": "atari"}
+        line = "annotate:" + ",".join(f"{k}={quote(v)}" for k, v in lab.items()) + f":{IN_CONTAINER}/songs/atari/{one['file']}"
+        (seasonal if s["album"] == "seasons" else everyday).append(line)
+    return everyday, seasonal, fetched
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -181,7 +222,7 @@ def main():
 
     state_file = MEDIA / "songs" / "versions.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
-    playlists = {}
+    playlists, labels = {}, {}
     fetched = 0
 
     for s in released:
@@ -205,9 +246,12 @@ def main():
                     break
             except Exception:
                 pass
-        lab = label(s, image)
+        lab = labels[s["slug"]] = label(s, image)
         line = "annotate:" + ",".join(f"{k}={quote(v)}" for k, v in lab.items()) + f":{IN_CONTAINER}/songs/{s['slug']}/{name}"
         playlists.setdefault(s["album"], []).append(line)
+
+    playlists["atari"], playlists["atari-seasons"], atari_fetched = sync_atari(released, labels, state, args)
+    fetched += atari_fetched
 
     # Two Voices: the Christmas volume plays only in December, like the Seasons songs.
     tv_everyday, tv_christmas, tv_fetched = sync_two_voices(state, args)

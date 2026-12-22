@@ -141,7 +141,7 @@
 <section id="between" class="block alt"><div class="wrap">
   <h2>Between the songs</h2>
   <div class="cards">
-    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. Now and then comes a tune everyone knows, a sea shanty or a music-hall song, played on the console's own sound chip by the <a href="https://two-voices.retroverse.studio/">Two Voices</a> cartridges; the carols wait for December. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
+    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. Now and then comes a tune everyone knows, a sea shanty or a music-hall song, played on the console's own sound chip by the <a href="https://two-voices.retroverse.studio/">Two Voices</a> cartridges; the carols wait for December. About once an hour a Third Voice song is played <a href="https://third-voice.retroverse.studio/#through-the-atari">Through the Atari</a>, squeezed into the console's 16 levels of volume, and Now playing says so. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
     <article class="card"><p class="tag">THE HOSTS</p><h3>They know what they are</h3><p>The hosts are made-up people with voices made by generative AI models. They will tell you so, now and then, usually with a joke. One of them hasn't had a coffee since last Tuesday. That is when they were recorded.</p></article>
     <article class="card"><p class="tag">THE ADS</p><h3>Nothing you can buy</h3><p>A saloon in the Cinder Basin, a spare tank for the deep, steel fencing for a twelve-thousand-dollar dinosaur. Every ad is for something that exists only inside a RetroVerse game. They sell nothing real, and there are no real ads.</p></article>
     <article class="card"><p class="tag">TRAFFIC &amp; WEATHER</p><h3>Reports from the worlds</h3><p>Traffic from the streets of Keywick, where the couriers race. Weather for the island colony: blue clouds bring rain, grey ones bring trouble. And the town report, where a clerk reads out a made-up town's report card and warns of floods.</p></article>
@@ -492,6 +492,7 @@
   const safe = u => /^https:\/\//.test(u || '') ? u : '';
   const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids.filter(k => k != null && k !== '')); return e; };
   const gameLine = it => it.game === 'Two Voices' && it.album ? `Two Voices · ${it.album}` : (it.game || '');
+  const kindLine = it => kindOf(it) + (it.sound === 'atari' ? ' · THROUGH THE ATARI' : it.sound === 'chip' ? ' · ATARI NOTES' : '');
   const linkText = it => /third-voice\.retroverse\.studio/.test(it.link || '') ? 'More songs' : 'Play the game';
 
   function renderNow(it) {
@@ -503,7 +504,7 @@
     box.replaceChildren(
       el('img', { src: safe(it.image) || 'favicon.svg', alt: game ? `${game}` : '', width: 320, height: 250 }),
       el('div', {},
-        el('p', { className: 'tag', textContent: `ON AIR · ${kindOf(it)}` }),
+        el('p', { className: 'tag', textContent: `ON AIR · ${kindLine(it)}` }),
         el('h3', { textContent: it.title || '' }),
         el('p', { className: 'np-game' }, game ? el('b', { textContent: game }) : '', it.about ? (game ? ' · ' : '') + it.about : ''),
         links.childElementCount ? links : ''));
@@ -513,7 +514,7 @@
     if (!list.length) { ol.replaceChildren(el('li', { className: 'empty', textContent: 'The list fills in as the station plays.' })); return; }
     ol.replaceChildren(...list.slice(0, 10).map(it => {
       const game = gameLine(it);
-      const div = el('div', {}, el('span', { className: 'kind', textContent: kindOf(it) }), el('b', { textContent: it.title || '' }));
+      const div = el('div', {}, el('span', { className: 'kind', textContent: kindLine(it) }), el('b', { textContent: it.title || '' }));
       if (game) div.append(safe(it.link) && it.game !== 'Switchbox Radio' ? el('a', { href: it.link, textContent: game }) : game);
       if (safe(it.lyrics)) div.append(' · ', el('a', { href: it.lyrics, textContent: 'lyrics' }));
       return el('li', {}, el('img', { src: safe(it.image) || 'favicon.svg', alt: '', width: 96, height: 64, loading: 'lazy' }), div);

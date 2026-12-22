@@ -1,6 +1,6 @@
 # Switchbox Radio
 
-An internet radio station for RetroVerse Studios' Atari 2600 games. It plays the [Third Voice](https://third-voice.retroverse.studio/) songs, one for each game, and now and then a public-domain tune from the [Two Voices](https://two-voices.retroverse.studio/) cartridges, played on the console's own sound chip, with hosts talking between them about the games, the songs and the 2600's history. Named after the switch box on the back of the TV that chose between the aerial and the Atari.
+An internet radio station for RetroVerse Studios' Atari 2600 games. It plays the [Third Voice](https://third-voice.retroverse.studio/) songs, one for each game, and now and then a public-domain tune from the [Two Voices](https://two-voices.retroverse.studio/) cartridges, played on the console's own sound chip. Some Third Voice songs also play Through the Atari, as the console can play a recording. Hosts will talk between them about the games, the songs and the 2600's history. Named after the switch box on the back of the TV that chose between the aerial and the Atari.
 
 **Status, 2026-12-21:** a brief, the voice tools, a list of parody ads with the first scripts, and a landing page, live at https://switchbox-radio.retroverse.studio/. Nothing is on air yet. Start with [`BRIEF.md`](BRIEF.md); [`JOURNAL.md`](JOURNAL.md) has the notes as it is made.
 
@@ -9,7 +9,7 @@ An internet radio station for RetroVerse Studios' Atari 2600 games. It plays the
 You need Docker and ffmpeg.
 
 ```sh
-python3 tools/sync_songs.py          # fetch the released Third Voice and Two Voices songs into media/
+python3 tools/sync_songs.py          # fetch the released songs into media/: Third Voice, Through the Atari, Two Voices
 python3 tools/make_clips.py          # voice the station IDs and ads into media/ (stand-in voices for now)
 cp station/.env.example station/.env # then set two passwords in it
 cd station && docker compose up -d --build

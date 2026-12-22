@@ -131,6 +131,10 @@ The studio rules apply (`../CLAUDE.md`). The scripts, the voices, the jingles an
 11. **The town report.** Lot & Block gives the news, not the traffic: a year-end report card read by the town clerk, floods on the way, fires and good news, all from the game's own rules. Each town is made up for the report, in one of the game's lands, and is never someone's game in progress.
 12. **Two sources of songs.** Third Voice, for the songs about the RetroVerse world (Michael's games, the classics, the seasons, the Cartridge Worlds), and Two Voices, for the authentic sound of the console playing tunes everyone knows. That completes the songs. Seasonal songs from either play only in their season.
 
+## Decisions (2026-12-22)
+
+13. **Three sounds.** Some Third Voice songs also play Through the Atari: the same recording as the console can play one, in 16 levels of volume. Two Voices stays as it is, for tunes people recognise, played in notes. Every song's label carries `sound` (`original`, `atari` or `chip`), so the page can show it and the hosts can say it. Through the Atari is about one song in fourteen, or roughly one an hour. The hosts' first lines for it are in [`scripts/sounds.md`](scripts/sounds.md), waiting for the voices.
+
 ## First steps
 
 1. Done (2026-12-18): the Voicebox server's API, and test clips in twelve voices.

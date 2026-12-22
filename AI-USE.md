@@ -5,8 +5,8 @@ The station is being planned and its first tools are written. This file grows as
 ## What generative AI models did
 
 - **Brief and documents:** wrote `BRIEF.md`, this file, the README and the journal, from conversations with Michael Borck.
-- **Code:** wrote the tools in `tools/`: a client for the Voicebox speech server, a script that voices test lines in several voices, one that fetches the Third Voice and Two Voices songs, and one that turns the written scripts into clips. Also the station in `station/`: the Liquidsoap script that picks and mixes what plays, and the Docker set-up for it and Icecast.
-- **Scripts:** wrote the list of parody ads (`docs/ads.md`) and the first scripts (`scripts/ads/`), from the games' own manuals and lore. Each fact a script uses is checked against the game's files, which are named under it.
+- **Code:** wrote the tools in `tools/`: a client for the Voicebox speech server, a script that voices test lines in several voices, one that fetches the Third Voice songs, their Through the Atari versions and the Two Voices songs, and one that turns the written scripts into clips. Also the station in `station/`: the Liquidsoap script that picks and mixes what plays, and the Docker set-up for it and Icecast.
+- **Scripts:** wrote the list of parody ads (`docs/ads.md`) and the first scripts (`scripts/ads/`), from the games' own manuals and lore. Also first drafts of the hosts' lines about the three sounds (`scripts/sounds.md`), which are not voiced yet. Each fact a script uses is checked against the game's files, which are named under it.
 - **Landing page:** designed and wrote the page in `site/`, including the drawn switch box, from Michael's brief. Its facts about the switch box are checked against the sources in `docs/sources/switchbox.md`.
 - **Voices:** the hosts are spoken by a generative AI text-to-speech model, run on Michael's own Voicebox server. So far only test lines have been voiced, for choosing the hosts.
 
