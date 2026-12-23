@@ -57,3 +57,7 @@ The page can now play the station and show what is on. The play button plays the
 - The page said a Through the Atari song plays about once an hour, but the model had left them out of the Cartridge Classics show, so none played from 6 to 9 pm. They are in it now, about one song in fifteen.
 - The page promised hosts and ads that are not on air yet. It now says that the songs are on air and the rest is on its way.
 - A shared link now has a picture, `site/share.png`. It is a shot of the top of the page.
+
+## 2026-12-23
+
+**The page says what is on, then what is coming.** Michael noticed the landing page had fallen behind the station. It opened with hosts and ads that are not on air, and its example list showed ads and a traffic report. It now opens with the songs, has one section for what plays today and another, "Still to come", for the hosts, ads and reports, and the four empty places for hosts are gone. It also links to Switchbox, the living room where the same station plays on the radio.

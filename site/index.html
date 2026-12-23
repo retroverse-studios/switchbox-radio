@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switchbox Radio: songs from the RetroVerse games</title>
-<meta name="description" content="An internet radio station for RetroVerse Studios' Atari 2600 games: a song for every game, day and night, and tunes from the console's own sound chip. Hosts are on their way.">
+<meta name="description" content="An internet radio station for RetroVerse Studios' Atari 2600 games: a song for every game, day and night, and tunes from the console's own sound chip, with every song's words and a link to its game.">
 <meta property="og:title" content="Switchbox Radio">
 <meta property="og:description" content="A song for every RetroVerse game, day and night, and tunes from the Atari 2600's own sound chip.">
 <meta property="og:type" content="website">
@@ -21,14 +21,15 @@
 
 <nav class="bar"><div class="wrap">
   <a class="mark" href="./"><span class="lamp" aria-hidden="true"></span>SWITCHBOX RADIO</a>
-  <span class="links"><a href="#onair">Now playing</a><a href="#shows">Shows</a><a href="#between">On air</a><a href="#why">Why Switchbox</a><a href="#made">How it's made</a></span>
+  <span class="links"><a href="#onair">Now playing</a><a href="#shows">Shows</a><a href="#between">On air</a><a href="#coming">Still to come</a><a href="#why">Why Switchbox</a><a href="#made">How it's made</a></span>
 </div></nav>
 
 <header class="hero"><div class="wrap hero-grid">
   <div class="hero-text">
     <p class="kicker">Internet radio · Perth time · always on</p>
     <h1>Switchbox<br>Radio</h1>
-    <p class="lede">A song for every game, day and night, with tunes from the console's own sound chip. Hosts who know exactly what they are, and ads for things you can only buy inside a cartridge, are on their way.</p>
+    <p class="lede">A song for every game, day and night, with tunes from the console's own sound chip. Every song comes with its words, and a way to play its game.</p>
+    <p class="lede room">Or listen in <a href="https://switchbox.retroverse.studio/">Switchbox</a>, a living room from about 1977 where the radio, the television and the console all work.</p>
     <div class="dial" aria-hidden="true">
       <div class="scale"><span>BREAKFAST</span><span>AFTERNOON</span><span>CLASSICS</span><span>LATE</span><span>TEST</span></div>
       <div class="needle" id="needle"></div>
@@ -90,8 +91,9 @@
   </div>
 </div></section>
 
-<div class="crawl" aria-label="Sample ads and reports">
+<div class="crawl" aria-label="Ads and reports still to come">
   <div class="crawl-in" id="crawl">
+    <span><b>COMING TO AIR</b> Ads and reports from inside the games.</span>
     <span><b>KEYWICK TRAFFIC</b> A red van on Quayside, going much too fast. Sergeant Hale is counting.</span>
     <span><b>THE PADDOCK</b> No visitor has ever been eaten. Steel fencing, $1,500 installed.</span>
     <span><b>ISLAND WEATHER</b> Blue clouds shore to shore. Grey ones that flicker: check your sea wall.</span>
@@ -121,12 +123,9 @@
     <div class="np-list">
       <h3 class="np-head">Just played</h3>
       <ol class="played" id="played">
-        <li><img src="img/games/lot-and-block.png" alt="" width="96" height="64"><div><span class="kind">TOWN REPORT</span><b>Water rising, Crossing</b><a href="https://lot-and-block.retroverse.studio/">Lot &amp; Block</a></div></li>
-        <li><img src="img/games/keepers-paddock.png" alt="" width="96" height="64"><div><span class="kind">AD</span><b>Steel fencing at the Paddock</b><a href="https://keepers.retroverse.studio/paddock/">Keepers: Paddock</a></div></li>
         <li><img src="img/games/dot-and-dash.png" alt="" width="96" height="64"><div><span class="kind">SONG</span><b>Mind the Dots</b><a href="https://dot-and-dash.retroverse.studio/">Dot &amp; Dash</a> · <a href="https://third-voice.retroverse.studio/lyrics-dot-and-dash.html">lyrics</a></div></li>
-        <li><img src="img/games/dot-and-dash.png" alt="" width="96" height="64"><div><span class="kind">TRAFFIC</span><b>Keywick traffic</b><a href="https://dot-and-dash.retroverse.studio/">Dot &amp; Dash</a></div></li>
-        <li><img src="img/games/last-spur.png" alt="" width="96" height="64"><div><span class="kind">AD</span><b>Iron Line rail tickets</b><a href="https://last-spur.retroverse.studio/">Last Spur</a></div></li>
         <li><img src="img/games/last-spur.png" alt="" width="96" height="64"><div><span class="kind">SONG</span><b>Pole Ten</b><a href="https://last-spur.retroverse.studio/">Last Spur</a> · <a href="https://third-voice.retroverse.studio/lyrics-last-spur.html">lyrics</a></div></li>
+        <li><img src="img/games/keepers-island.png" alt="" width="96" height="64"><div><span class="kind">SONG</span><b>Shore to Shore</b><a href="https://keepers.retroverse.studio/island/">Keepers: Island</a> · <a href="https://third-voice.retroverse.studio/lyrics-keepers-island.html">lyrics</a></div></li>
       </ol>
     </div>
   </div>
@@ -134,7 +133,7 @@
 
 <section id="shows" class="block"><div class="wrap">
   <h2>On the dial</h2>
-  <p class="intro">Five shows and an hour of plain music, every day, in Perth time (AWST). For now they are songs only. Each will have its own host and its own manner. The station never stops; overnight, the test pattern keeps it company.</p>
+  <p class="intro">Five shows and an hour of plain music, every day, in Perth time (AWST). It is songs only for now, and the music changes with the show. The talk described here arrives with the hosts. The station never stops.</p>
   <ol class="shows" id="shows-list">
     <li data-from="6" data-to="10"><span class="t">6–10 am</span><h3>Breakfast</h3><p>Bright. Time checks, short facts, and the traffic from Keywick.</p></li>
     <li data-from="10" data-to="12"><span class="t">10 am–12</span><h3>Music</h3><p>Songs and station IDs. Nobody talks.</p></li>
@@ -146,29 +145,27 @@
 </div></section>
 
 <section id="between" class="block alt"><div class="wrap">
-  <h2>Between the songs</h2>
-  <p class="intro">The songs are on air now. The rest is being written and voiced, and joins as it is ready.</p>
+  <h2>On air now</h2>
+  <p class="intro">Music, all day and all night. Three kinds of it.</p>
   <div class="cards">
-    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>. Now and then comes a tune everyone knows, a sea shanty or a music-hall song, played on the console's own sound chip by the <a href="https://two-voices.retroverse.studio/">Two Voices</a> cartridges; the carols wait for December. About once an hour a Third Voice song is played <a href="https://third-voice.retroverse.studio/#through-the-atari">Through the Atari</a>, squeezed into the console's 16 levels of volume, and Now playing says so. The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p></article>
+    <article class="card"><p class="tag">THE SONGS</p><h3>A song for every game</h3><p>Every RetroVerse game has a song of its own, from <a href="https://third-voice.retroverse.studio/">Third Voice</a>, made from its manual, its book or its story. There are songs for classic cartridges and for the console itself too.</p></article>
+    <article class="card"><p class="tag">ATARI NOTES</p><h3>Tunes everyone knows</h3><p>Now and then comes a sea shanty or a music-hall song, played on the console's own sound chip by the <a href="https://two-voices.retroverse.studio/">Two Voices</a> cartridges. The carols come out in December.</p></article>
+    <article class="card"><p class="tag">THROUGH THE ATARI</p><h3>A whole song, squeezed</h3><p>About once an hour a Third Voice song is played <a href="https://third-voice.retroverse.studio/#through-the-atari">Through the Atari</a>, in the console's 16 levels of volume, and Now playing says so.</p></article>
+  </div>
+  <p class="intro after">The order is picked as it goes, so it is never the same loop twice, and everyone listening hears the same thing at the same moment.</p>
+</div></section>
+
+<section id="coming" class="block"><div class="wrap">
+  <h2>Still to come</h2>
+  <p class="intro">None of this is on air yet. It is being written and voiced, and each part joins as it is ready. There will be four hosts, for Breakfast, Afternoon, Cartridge Classics and Late Night, and their voices are being chosen.</p>
+  <div class="cards">
     <article class="card"><p class="tag">THE HOSTS</p><h3>They know what they are</h3><p>The hosts are made-up people with voices made by generative AI models. They will tell you so, now and then, usually with a joke. One of them hasn't had a coffee since last Tuesday. That is when they were recorded.</p></article>
     <article class="card"><p class="tag">THE ADS</p><h3>Nothing you can buy</h3><p>A saloon in the Cinder Basin, a spare tank for the deep, steel fencing for a twelve-thousand-dollar dinosaur. Every ad is for something that exists only inside a RetroVerse game. They sell nothing real, and there are no real ads.</p></article>
     <article class="card"><p class="tag">TRAFFIC &amp; WEATHER</p><h3>Reports from the worlds</h3><p>Traffic from the streets of Keywick, where the couriers race. Weather for the island colony: blue clouds bring rain, grey ones bring trouble. And the town report, where a clerk reads out a made-up town's report card and warns of floods.</p></article>
     <article class="card"><p class="tag">HISTORY</p><h3>The console and its people</h3><p>How the 2600 made pictures and sound, and the people who made its games. Every fact is checked against sources before it is voiced. The hosts talk about the people who came before; they never speak for them.</p></article>
     <article class="card"><p class="tag">CALLERS</p><h3>Made up, and say so</h3><p>Listeners call in with a question, a memory or a request. They are fictional, and nothing on air pretends otherwise. No call ever claims to come from a real person.</p></article>
+    <article class="card"><p class="tag">THE KEEPERS REPORT</p><h3>News on the hour</h3><p>From the places the <a href="https://keepers.retroverse.studio/">Keepers</a> keep open. The paddock's management repeats that no visitor has ever been eaten.</p></article>
   </div>
-</div></section>
-
-<section id="news" class="block"><div class="wrap">
-  <h2>The Keepers report</h2>
-  <p class="intro">News from the places the Keepers keep open, to be read on the hour once the hosts arrive.</p>
-  <ul class="news">
-    <li><span class="where">THE ARCADE · 1981</span>Children arriving with three to seven quarters each. The landlord reminds everyone that the rent goes up in January.</li>
-    <li><span class="where">THE JUNCTION · 1890s</span>Coal to the port pays two hundred dollars a wagon. The bank says it is very willing to lend.</li>
-    <li><span class="where">THE PADDOCK · 1920s</span>Steel fences going up. Management repeats that no visitor has ever been eaten.</li>
-    <li><span class="where">THE ROADSIDE · 1950s</span>Traffic is up again this year. The state has said something about a bypass. Nobody is worried yet.</li>
-    <li><span class="where">THE ISLAND · 1720s</span>The rain has been kind. The Company will be along for its due at the end of the season.</li>
-    <li><span class="where">THE AIRFIELD · late 1940s</span>Air show this week: twice the planes. The grass has been mown, probably.</li>
-  </ul>
 </div></section>
 
 <section id="why" class="block alt"><div class="wrap why">
@@ -195,28 +192,17 @@
   </figure>
 </div></section>
 
-<section id="hosts" class="block"><div class="wrap">
-  <h2>The hosts</h2>
-  <p class="intro">Four hosts, one for each show with a voice. Their names and voices are being chosen now.</p>
-  <div class="hosts">
-    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Breakfast</h3><p>Voice being chosen.</p></article>
-    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Afternoon</h3><p>Voice being chosen.</p></article>
-    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Cartridge Classics</h3><p>Voice being chosen.</p></article>
-    <article class="host"><div class="face" aria-hidden="true">?</div><h3>Late Night</h3><p>Voice being chosen.</p></article>
-  </div>
-</div></section>
-
-<section id="made" class="block alt"><div class="wrap prose">
+<section id="made" class="block"><div class="wrap prose">
   <h2>How it's made</h2>
-  <p>Nothing on Switchbox Radio is live, but it is meant to sound live. Every song, link, ad and report is recorded first. A small program on a server picks what plays next and follows the clock and the shows, and one stream goes out to everyone at once.</p>
-  <p>The songs come from Third Voice, and the chip tunes from the Two Voices cartridges. The hosts' words are written from the games' own manuals and stories, and every fact about the console's history is checked before it is voiced. I listen to every clip before it goes on air.</p>
+  <p>Nothing on Switchbox Radio is live, but it is meant to sound live. Everything is recorded first. A small program on a server picks what plays next and follows the clock and the shows, and one stream goes out to everyone at once.</p>
+  <p>The songs come from Third Voice, and the chip tunes from the Two Voices cartridges. When the hosts arrive, their words will come from the games' own manuals and stories, with every fact about the console's history checked first, and I will listen to every clip before it goes on air.</p>
 </div></section>
 
 </main>
 
 <footer class="foot"><div class="wrap prose">
-  <p><strong>Who made this, and how.</strong> I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert; the people who built the scene are. This station is made with the help of generative AI models: the scripts, the hosts' voices, the jingles and the songs. <a href="ai-use.html">How AI was used</a> says which parts the models made and how the work is checked, and <a href="journal.html">the journal</a> follows the station as it is made.</p>
-  <p>More: <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> · <a href="https://2600-goggles.retroverse.studio/">2600 Goggles</a> · <a href="https://third-voice.retroverse.studio/">Third Voice</a> · <a href="https://two-voices.retroverse.studio/">Two Voices</a> · <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> · the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a> · <a href="https://github.com/retroverse-studios/switchbox-radio">GitHub</a></p>
+  <p><strong>Who made this, and how.</strong> I have followed the Atari 2600 scene for years, mostly from the edges, and I am not an expert; the people who built the scene are. This station is made with the help of generative AI models: the songs, the scripts, and the hosts' voices when they arrive. <a href="ai-use.html">How AI was used</a> says which parts the models made and how the work is checked, and <a href="journal.html">the journal</a> follows the station as it is made.</p>
+  <p>More: <a href="https://switchbox.retroverse.studio/">Switchbox</a> · <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> · <a href="https://2600-goggles.retroverse.studio/">2600 Goggles</a> · <a href="https://third-voice.retroverse.studio/">Third Voice</a> · <a href="https://two-voices.retroverse.studio/">Two Voices</a> · <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> · the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a> · <a href="https://github.com/retroverse-studios/switchbox-radio">GitHub</a></p>
   <p>Words, recorded talk and jingles under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code under MIT. Every business, product and caller on air is made up. Atari and Atari 2600 are trademarks of their owner, who has no part in this station. Michael Borck · <a href="https://retroverse.studio/">RetroVerse Studios</a></p>
 </div></footer>
 

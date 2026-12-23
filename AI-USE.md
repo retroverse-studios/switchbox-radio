@@ -22,7 +22,7 @@ Liquidsoap and Icecast, which will run the station, are free software by other p
 
 ## How the work is checked
 
-Nothing is on air yet, so there is nothing to check. The brief plans the checks: every history fact is checked against sources before it is voiced, and Michael listens to the clips before they go on air.
+Songs are on air. They come from Third Voice and Two Voices, which say how theirs are checked. No talk is on air yet. The brief plans its checks: every history fact is checked against sources before it is voiced, and Michael listens to the clips before they go on air.
 
 Mistakes may remain. If you find one, please open an issue or send a pull request: https://github.com/retroverse-studios/switchbox-radio/issues
 

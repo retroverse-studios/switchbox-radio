@@ -2,7 +2,7 @@
 
 An internet radio station for RetroVerse Studios' Atari 2600 games. It plays the [Third Voice](https://third-voice.retroverse.studio/) songs, one for each game, and now and then a public-domain tune from the [Two Voices](https://two-voices.retroverse.studio/) cartridges, played on the console's own sound chip. Some Third Voice songs also play Through the Atari, as the console can play a recording. Hosts will talk between them about the games, the songs and the 2600's history. Named after the switch box on the back of the TV that chose between the aerial and the Atari.
 
-**Status, 2026-12-21:** a brief, the voice tools, a list of parody ads with the first scripts, and a landing page, live at https://switchbox-radio.retroverse.studio/. Nothing is on air yet. Start with [`BRIEF.md`](BRIEF.md); [`JOURNAL.md`](JOURNAL.md) has the notes as it is made.
+**Status, 2026-12-23:** on air, with songs only, at https://switchbox-radio.retroverse.studio/. The hosts, ads and reports are being written and voiced. Start with [`BRIEF.md`](BRIEF.md); [`JOURNAL.md`](JOURNAL.md) has the notes as it is made.
 
 ## Run the station on this Mac
 

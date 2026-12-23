@@ -234,3 +234,6 @@ h3 { font: 700 1.1rem/1.25 var(--display); margin: 0 0 6px; color: var(--cream);
   .doc-head, .block.alt { background: none; }
   .doc-head h1 { color: #111; background: none; -webkit-text-fill-color: #111; }
 }
+
+.lede.room { font-size: 1rem; color: var(--dim); margin-top: -14px; }
+.intro.after { margin: 24px 0 0; }
