@@ -248,7 +248,8 @@ def main():
                 pass
         lab = labels[s["slug"]] = label(s, image)
         line = "annotate:" + ",".join(f"{k}={quote(v)}" for k, v in lab.items()) + f":{IN_CONTAINER}/songs/{s['slug']}/{name}"
-        playlists.setdefault(s["album"], []).append(line)
+        # The Workshop's songs are about our own things, so they play among the games' songs
+        playlists.setdefault("games" if s["album"] == "tools" else s["album"], []).append(line)
 
     playlists["atari"], playlists["atari-seasons"], atari_fetched = sync_atari(released, labels, state, args)
     fetched += atari_fetched
