@@ -54,6 +54,17 @@
 </ul>
 <h2 id="2026-12-23">2026-12-23</h2>
 <p><strong>The page says what is on, then what is coming.</strong> Michael noticed the landing page had fallen behind the station. It opened with hosts and ads that are not on air, and its example list showed ads and a traffic report. It now opens with the songs, has one section for what plays today and another, "Still to come", for the hosts, ads and reports, and the four empty places for hosts are gone. It also links to Switchbox, the living room where the same station plays on the radio.</p>
+<h2 id="2026-12-25">2026-12-25</h2>
+<p><strong>The first talk, in stand-in voices.</strong> While the hosts wait for their voices, Michael asked for the stand-in clips to be drafted: ads, news, weather, discussions and the rest. Four batches were written at once, each fact checked against the file it came from, and fifty-nine new scripts came back:</p>
+<ul>
+<li><code>scripts/ads/batch-03.md</code>: fourteen more ads, from twelve games and labs, among them Pizza Rocket, a dragon for hire who wants it in writing, the paved runway ("no more mowing, ever") and the Doorway Defence Academy, which has no lesson two.</li>
+<li><code>scripts/reports/batch-01.md</code>: four more town reports from Lot &amp; Block (a fire in E4, a town that becomes a city, tax at nine, a state grant against a need for power), two Keywick traffic reports, and four weather reports, each from one place in one game: the island colony, fog at the airfield, the tide on Cut &amp; Fill's coast, and the rising air in Cloudbase.</li>
+<li><code>scripts/talk/batch-01.md</code>: the hosts. Six game spotlights, four chats between two hosts at a show's handover (two voices that never met, which game they would live in, why Switchbox, the three sounds), four made-up callers, five short asides and two pieces on how the songs are made.</li>
+<li><code>scripts/talk/history-01.md</code>: six short pieces on how the 2600 works: its 128 bytes, racing the beam, the two sound voices, bank switching, the console's switches, and the controllers. Generative AI models get 2600 details wrong, so these use only what the reference documents say, and a fact went out if they did not say it.</li>
+</ul>
+<p>A few lines were changed in checking. The Mind the Walls ad no longer borrows a line that sits close to the game's ending. Three lines in the reports were reworded where they read unclearly.</p>
+<p><strong>The listening page.</strong> Decision 7 is built. <code>tools/listen.py</code> opens a page on this Mac where each clip plays beside its script and its facts, to be passed, sent back with a note, or dropped. Marks are kept in <code>scripts/review.json</code> with the take that was heard, so a clip whose words or voices change comes back to be heard again. The station's playlists now hold only passed clips, and <code>tools/deploy.sh --clips</code> sends only those, so nothing unheard reaches the server.</p>
+<p><strong>Room for the hosts.</strong> The station now has a list of talk for each hosted show, so the Late Night host only turns up at night, and a list of reports. A break comes after every three songs and goes round the host, an ad, a station ID, the host, an ad and a report: still about two ads an hour. An empty list is skipped, so the station plays what it has been given.</p>
 
   </article>
 </main>

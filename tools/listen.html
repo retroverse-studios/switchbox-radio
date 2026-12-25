@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchbox Radio · listening page</title>
+<style>
+  :root { --bg: #15120e; --card: #221d17; --ink: #f1e6d2; --dim: #a89a84; --amber: #f2a93b; --pass: #6cc070; --redo: #e0b341; --drop: #d9614c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: #0f0d0aee; border-bottom: 1px solid #3a3128; padding: .8rem 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+  h1 { font-size: 1.1rem; margin: 0; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+  .count { color: var(--dim); }
+  .filters button, .marks button { font: inherit; border: 1px solid #4a3f33; background: #2c251d; color: var(--ink); border-radius: 6px; padding: .25rem .7rem; cursor: pointer; }
+  .filters button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+  label.auto { color: var(--dim); }
+  main { max-width: 900px; margin: 0 auto; padding: 1rem 1.2rem 4rem; }
+  h2 { margin: 2rem 0 .6rem; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .help { color: var(--dim); font-size: .95rem; }
+  .clip { background: var(--card); border-radius: 10px; padding: .9rem 1rem; margin: .7rem 0; border-left: 4px solid #3a3128; }
+  .clip.pass { border-left-color: var(--pass); } .clip.redo { border-left-color: var(--redo); } .clip.drop { border-left-color: var(--drop); opacity: .7; }
+  .clip.again { border-left-color: var(--amber); }
+  .clip.playing { outline: 2px solid var(--amber); }
+  .top { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
+  .top b { font-size: 1.05rem; }
+  .meta { color: var(--dim); font-size: .9rem; }
+  audio { width: 100%; margin: .5rem 0; }
+  .script { margin: .3rem 0 .5rem; }
+  .script p { margin: .15rem 0; }
+  .script .role { color: var(--amber); font-size: .8rem; letter-spacing: .06em; margin-right: .4rem; }
+  .script .sfx { color: var(--dim); font-style: italic; }
+  details { color: var(--dim); font-size: .9rem; }
+  details pre { white-space: pre-wrap; font: .85rem/1.45 ui-monospace, monospace; margin: .4rem 0; }
+  .marks { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+  .marks button.on[data-m="pass"] { background: var(--pass); color: #111; }
+  .marks button.on[data-m="redo"] { background: var(--redo); color: #111; }
+  .marks button.on[data-m="drop"] { background: var(--drop); color: #111; }
+  .marks input { flex: 1; min-width: 12rem; font: inherit; background: #15120e; color: var(--ink); border: 1px solid #4a3f33; border-radius: 6px; padding: .25rem .5rem; }
+  .saved { color: var(--dim); font-size: .85rem; }
+  .flag { color: var(--amber); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Switchbox Radio · clips to hear</h1>
+  <span class="count" id="count"></span>
+  <span class="filters" id="filters">
+    <button data-f="todo" aria-pressed="true">To hear</button>
+    <button data-f="all" aria-pressed="false">All</button>
+    <button data-f="pass" aria-pressed="false">Passed</button>
+    <button data-f="redo" aria-pressed="false">Redo</button>
+    <button data-f="drop" aria-pressed="false">Dropped</button>
+  </span>
+  <label class="auto"><input type="checkbox" id="auto" checked> play the next one when a clip ends</label>
+</header>
+<main>
+  <p class="help">Play a clip, read its script and the facts under it, then mark it. <b>Pass</b> puts it on air; <b>Redo</b> sends it back with your note; <b>Drop</b> takes it out. Marks save at once. A clip whose words or voices have changed since you marked it comes back here to hear again. These are stand-in voices: when the real hosts are cast, every clip comes back once more.</p>
+  <p class="help">When you're done: <code>python3 tools/make_clips.py</code>, then <code>tools/deploy.sh --clips</code>.</p>
+  <div id="list"></div>
+</main>
+<script>
+  const GROUPS = [
+    ['Station IDs', k => k === 'station ID'],
+    ['Ads and notices', k => ['ad', 'public notice', 'classifieds'].includes(k)],
+    ['News, weather and traffic', k => /report$/.test(k)],
+    ['The hosts', k => ['game spotlight', 'host chat', 'caller', 'host aside', 'host talk'].includes(k)],
+    ['Atari 2600 history', k => k === 'history'],
+  ];
+  let clips = [], filter = 'todo';
+  const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids.filter(k => k != null && k !== '')); return e; };
+  const state = c => c.mark === 'again' ? 'again' : (c.mark || '');
+  const shown = c => filter === 'all' || (filter === 'todo' ? !c.mark || c.mark === 'again' : c.mark === filter);
+
+  function count() {
+    const n = k => clips.filter(c => c.mark === k).length;
+    const todo = clips.filter(c => !c.mark || c.mark === 'again').length;
+    document.getElementById('count').textContent = `${clips.length} clips · ${todo} to hear · ${n('pass')} passed · ${n('redo')} redo · ${n('drop')} dropped`;
+  }
+
+  async function mark(c, m, note, card, keep = false) {
+    const value = c.mark === m && !keep ? '' : m;   // click a mark again to clear it
+    const res = await fetch('/mark', { method: 'POST', body: JSON.stringify({ id: c.id, mark: value, take: c.take, note }) });
+    if (!res.ok) { alert('Could not save the mark.'); return; }
+    c.mark = value; c.note = note;
+    card.className = 'clip ' + state(c);
+    card.querySelectorAll('.marks button').forEach(b => b.classList.toggle('on', b.dataset.m === c.mark));
+    card.querySelector('.saved').textContent = value ? 'saved' : 'cleared';
+    count();
+  }
+
+  function card(c) {
+    const audio = el('audio', { controls: true, preload: 'none', src: `/clips/${c.id}.mp3` });
+    const script = el('div', { className: 'script' }, ...c.script.map(([role, text]) =>
+      role === 'SFX' ? el('p', { className: 'sfx', textContent: `[${text}]` })
+                     : el('p', {}, el('span', { className: 'role', textContent: role }), text)));
+    const note = el('input', { type: 'text', placeholder: 'a note (what to change)', value: c.note || '' });
+    const saved = el('span', { className: 'saved' });
+    const box = el('div', { className: 'clip ' + state(c) });
+    const marks = el('div', { className: 'marks' },
+      ...[['pass', 'Pass'], ['redo', 'Redo'], ['drop', 'Drop']].map(([m, t]) => {
+        const b = el('button', { textContent: t, className: c.mark === m ? 'on' : '' });
+        b.dataset.m = m;
+        b.onclick = () => mark(c, m, note.value, box);
+        return b;
+      }), note, saved);
+    note.onchange = () => { if (c.mark && c.mark !== 'again') mark(c, c.mark, note.value, box, true); };
+    box.append(
+      el('div', { className: 'top' }, el('b', { textContent: c.title }),
+        el('span', { className: 'meta', textContent: [c.id, c.kind, c.game, c.show].filter(Boolean).join(' · ') }),
+        c.mark === 'again' ? el('span', { className: 'flag', textContent: 'changed since you marked it' }) : ''),
+      audio, script,
+      el('details', {}, el('summary', { textContent: `Facts and notes (${c.file})` }), el('pre', { textContent: c.notes })),
+      marks);
+    audio.onplay = () => { document.querySelectorAll('audio').forEach(a => { if (a !== audio) a.pause(); }); document.querySelectorAll('.clip.playing').forEach(x => x.classList.remove('playing')); box.classList.add('playing'); };
+    audio.onended = () => {
+      box.classList.remove('playing');
+      if (!document.getElementById('auto').checked) return;
+      const all = [...document.querySelectorAll('audio')];
+      const next = all[all.indexOf(audio) + 1];
+      if (next) { next.scrollIntoView({ behavior: 'smooth', block: 'center' }); next.play(); }
+    };
+    return box;
+  }
+
+  function render() {
+    // A mark saved on a clip that has dropped out of the current filter stays until the filter changes.
+    const list = document.getElementById('list');
+    list.replaceChildren();
+    for (const [name, test] of GROUPS) {
+      const mine = clips.filter(c => test(c.kind) && shown(c));
+      if (!mine.length) continue;
+      list.append(el('h2', { textContent: `${name} (${mine.length})` }), ...mine.map(card));
+    }
+    if (!list.children.length) list.append(el('p', { className: 'help', textContent: 'Nothing here.' }));
+    count();
+  }
+
+  document.getElementById('filters').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filter = b.dataset.f;
+    document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  };
+
+  fetch('/catalogue.json').then(r => r.ok ? r.json() : Promise.reject(r)).then(c => { clips = c; render(); })
+    .catch(() => { document.getElementById('list').textContent = 'No clips yet: run python3 tools/make_clips.py first.'; });
+</script>
+</body>
+</html>

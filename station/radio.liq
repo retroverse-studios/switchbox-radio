@@ -56,12 +56,30 @@ classics_mix = random(weights=[8, 4, 2, 1], [classics, worlds, games, atari])
 ids = pl("clips-ids")
 ads = pl("clips-ads")
 night_ids = pl("clips-night")
+reports = pl("clips-reports")            # the town report, the weather, Keywick traffic
 
-# Four songs, then a break: an ad or a station ID, in turn. At about four
-# minutes a song that is two ads and two IDs an hour.
-breaks = rotate([ads, ids])
-with_ads = rotate(weights=[4, 1], [music, breaks])
-classics_show = rotate(weights=[4, 1], [classics_mix, breaks])
+# The hosts' talk, one list per show, so each show sounds like its host.
+talk_breakfast = pl("clips-talk-breakfast")
+talk_afternoon = pl("clips-talk-afternoon")
+talk_classics = pl("clips-talk-classics")
+talk_late = pl("clips-talk-late")
+
+# Three songs, then a break. The breaks go round: the host, an ad, a station
+# ID, the host, an ad, a report. At about four minutes a song that is near two
+# ads an hour. Only clips passed on the listening page are in these lists; an
+# empty list is skipped, so the station plays what it has.
+def breaks(talk) =
+  rotate([talk, ads, ids, talk, ads, reports])
+end
+
+def hosted(songs, talk) =
+  rotate(weights=[3, 1], [songs, breaks(talk)])
+end
+
+breakfast = hosted(music, talk_breakfast)
+afternoon = hosted(music, talk_afternoon)
+classics_show = hosted(classics_mix, talk_classics)
+late_night = hosted(music, talk_late)
 
 # No ads in the hour of plain music or in the test pattern: songs and IDs.
 plain = rotate(weights=[4, 1], [music, ids])
@@ -70,11 +88,11 @@ test_pattern = rotate(weights=[5, 1], [music, rotate([night_ids, ids])])
 # --- The shows, in Perth time (the container runs on Australia/Perth) -----
 
 station = switch(id="shows", [
-  ({ 6h-10h }, with_ads),        # Breakfast
+  ({ 6h-10h }, breakfast),       # Breakfast
   ({ 10h-12h }, plain),          # Music, nobody talks
-  ({ 12h-18h }, with_ads),       # Afternoon
+  ({ 12h-18h }, afternoon),      # Afternoon
   ({ 18h-21h }, classics_show),  # Cartridge Classics
-  ({ 21h-2h }, with_ads),        # Late Night
+  ({ 21h-2h }, late_night),      # Late Night
   ({ 2h-6h }, test_pattern),     # Test Pattern
 ])
 

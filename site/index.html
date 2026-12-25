@@ -481,7 +481,7 @@
   audio.preload = 'none';
   let onAir = false, show = '', wanted = false;
 
-  const KIND = { song: 'SONG', ad: 'AD', id: 'STATION ID', 'traffic report': 'TRAFFIC', 'weather report': 'WEATHER', 'town report': 'TOWN REPORT', 'public notice': 'PUBLIC NOTICE', classifieds: 'CLASSIFIEDS' };
+  const KIND = { song: 'SONG', ad: 'AD', id: 'STATION ID', 'traffic report': 'TRAFFIC', 'weather report': 'WEATHER', 'town report': 'TOWN REPORT', 'public notice': 'PUBLIC NOTICE', classifieds: 'CLASSIFIEDS', 'game spotlight': 'SPOTLIGHT', 'host chat': 'THE HOSTS', caller: 'CALLER', 'host aside': 'THE HOST', 'host talk': 'THE HOST', history: '2600 HISTORY' };
   const kindOf = it => KIND[it.kind] || String(it.kind || '').toUpperCase();
   const safe = u => /^https:\/\//.test(u || '') ? u : '';
   const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids.filter(k => k != null && k !== '')); return e; };

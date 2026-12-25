@@ -9,12 +9,20 @@ the station can run before the hosts are cast. When the voices are chosen, the
 same scripts are voiced again on the Voicebox server and the files replaced;
 the station needs no change.
 
-Reads scripts/ids.md and scripts/ads/batch-*.md. Writes media/clips/<id>.mp3
-(not in git) and the playlists media/playlists/clips-ids.m3u and
-clips-ads.m3u, each line carrying the clip's label for the page.
+    python3 tools/make_clips.py --all        # playlists with every clip, to try on this Mac
+
+Reads scripts/ids.md and every scripts/<folder>/*.md (ads, reports, talk).
+Writes media/clips/<id>.mp3 (not in git), media/clips/catalogue.json for the
+listening page (tools/listen.py), and the station's playlists, each line
+carrying the clip's label for the page.
+
+Only clips marked "pass" on the listening page go in the playlists, and a mark
+counts only for the take that was heard: change a script's words or its voices
+and the clip has to be heard again. Marks are kept in scripts/review.json.
 """
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -42,10 +50,30 @@ STANDIN = {
     "TOWNSWOMAN": ("Shelley (English (UK))", 175),
     "CLERK": ("Eddy (English (UK))", 170),
     "JINGLE": ("Good News", 180),
+    "BREAKFAST": ("Karen", 195),
+    "AFTERNOON": ("Sandy (English (UK))", 180),
+    "CLASSICS": ("Eddy (English (US))", 175),
+    "LATE": ("Moira (English (Ireland))", 160),
+    "CALLER": ("Grandma (English (UK))", 175),
+    "CALLER TWO": ("Fred", 180),
+    "DRAGON": ("Ralph", 140),
+    "WALLS": ("Whisper", 150),
 }
 
-# Kinds the station can play now. Sponsor tags wait for real time checks.
-PLAYABLE = ("station ID", "ad", "public notice", "classifieds", "traffic report", "weather report", "town report")
+# HOST means whichever host is on air: a clip for one show takes that show's voice.
+SHOW_HOST = {"Breakfast": "BREAKFAST", "Afternoon": "AFTERNOON",
+             "Cartridge Classics": "CLASSICS", "Late Night": "LATE"}
+HOSTED = ("breakfast", "afternoon", "classics", "late")
+
+# Where each kind of clip plays. Sponsor tags wait for real time checks.
+BUCKET = {
+    "station ID": "ids",
+    "ad": "ads", "public notice": "ads", "classifieds": "ads",
+    "traffic report": "reports", "weather report": "reports", "town report": "reports",
+    "game spotlight": "talk", "host chat": "talk", "caller": "talk",
+    "host aside": "talk", "host talk": "talk", "history": "talk",
+}
+REVIEW = ROOT / "scripts" / "review.json"
 
 
 def parse(path):
@@ -64,19 +92,24 @@ def parse(path):
             f = re.search(rf"^- \*\*{name}:\*\* (.+)$", body, re.M)
             return f.group(1).strip() if f else ""
 
-        lines = []
+        lines, script = [], []
         for line in code.group(1).splitlines():
             r = re.match(r"([A-Z ]+?)(?: \(([a-z]+)\))?: (.+)", line)
+            if r:
+                script.append((r.group(1), r.group(3)))
             # SFX lines are sounds from the station's library, not speech; none yet.
             if r and r.group(1) != "SFX":
                 lines.append((r.group(1), r.group(3)))
         yield {
             "id": m.group(1),
             "title": m.group(2),
-            "game": field("Game"),
+            "game": field("Game") or field("Games"),
             "kind": field("Kind").split(",")[0].strip(),
             "show": field("Show"),
+            "notes": body[:code.start()].strip(),
+            "script": script,
             "lines": lines,
+            "file": str(path.relative_to(ROOT)),
         }
 
 
@@ -113,11 +146,31 @@ def resolve_game(name, games):
     return name, "", ""
 
 
-def voice(lines, out_mp3):
+def cast(role, show):
+    if role == "HOST" and show in SHOW_HOST:
+        role = SHOW_HOST[show]
+    return STANDIN.get(role, STANDIN["ANNOUNCER"])
+
+
+def take_of(s):
+    """A short fingerprint of what is heard: the words and the voices that say them."""
+    heard = [(role, text, cast(role, s["show"])) for role, text in s["lines"]]
+    return hashlib.sha1(json.dumps(heard).encode()).hexdigest()[:10]
+
+
+def shows_for(s):
+    """Which hosted shows a talk clip plays in."""
+    for show, role in SHOW_HOST.items():
+        if s["show"].startswith(show):
+            return [role.lower()]
+    return list(HOSTED)
+
+
+def voice(lines, out_mp3, show=""):
     with tempfile.TemporaryDirectory() as tmp:
         parts = []
         for i, (role, text) in enumerate(lines):
-            name, rate = STANDIN.get(role, STANDIN["ANNOUNCER"])
+            name, rate = cast(role, show)
             aiff = Path(tmp) / f"{i:02d}.aiff"
             subprocess.run(["say", "-v", name, "-r", str(rate), "-o", str(aiff), text], check=True)
             parts.append(aiff)
@@ -151,42 +204,71 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only")
+    ap.add_argument("--all", action="store_true", help="put every clip in the playlists, heard or not")
     args = ap.parse_args()
 
     games = game_index()
-    sources = [ROOT / "scripts" / "ids.md"] + sorted((ROOT / "scripts" / "ads").glob("batch-*.md"))
-    playlists = {"ids": [], "ads": [], "night": []}
-    made = 0
+    review = json.loads(REVIEW.read_text()) if REVIEW.exists() else {}
+    takes_file = MEDIA / "clips" / "takes.json"
+    takes = json.loads(takes_file.read_text()) if takes_file.exists() else {}
+    sources = [ROOT / "scripts" / "ids.md"] + sorted(
+        p for p in (ROOT / "scripts").glob("*/*.md") if not p.name.startswith("._"))
+    playlists = {"ids": [], "night": [], "ads": [], "reports": []}
+    playlists.update({f"talk-{h}": [] for h in HOSTED})
+    catalogue, made, passed = [], 0, 0
     for src in sources:
         for s in parse(src):
-            if not s["kind"].startswith(PLAYABLE):
+            bucket = BUCKET.get(s["kind"])
+            if not bucket or not s["lines"]:
                 continue
             mp3 = MEDIA / "clips" / f"{s['id']}.mp3"
-            if (args.force or not mp3.exists()) and (not args.only or args.only == s["id"]):
+            take = take_of(s)
+            mark = review.get(s["id"], {})
+            fresh = mark.get("take") == take
+            # A clip is voiced again when its words or its voices change.
+            stale = takes.get(s["id"]) != take
+            if (args.force or not mp3.exists() or stale) and (not args.only or args.only == s["id"]):
                 print(f"  voicing {s['id']} ({len(s['lines'])} lines)")
-                voice(s["lines"], mp3)
+                voice(s["lines"], mp3, s["show"])
+                takes[s["id"]] = take
                 made += 1
             if not mp3.exists():
                 continue
             game, page, img = resolve_game(s["game"], games)
             kind = "id" if s["kind"] == "station ID" else s["kind"]
+            catalogue.append({"id": s["id"], "title": s["title"], "kind": s["kind"], "game": s["game"],
+                              "show": s["show"], "file": s["file"], "notes": s["notes"],
+                              "script": s["script"], "take": take, "link": page,
+                              "mark": mark.get("mark", "") if fresh else ("" if not mark else "again"),
+                              "note": mark.get("note", "")})
+            if not (args.all or (fresh and mark.get("mark") == "pass")):
+                continue
+            passed += 1
             lab = {"kind": kind, "title": s["title"], "game": game, "artist": game or "Switchbox Radio",
                    "link": page, "image": img,
                    "clip": s["id"], "standin": "1"}
             line = "annotate:" + ",".join(f"{k}={quote(v)}" for k, v in lab.items()) + f":{IN_CONTAINER}/clips/{s['id']}.mp3"
             if s["show"] == "Test Pattern only":
                 playlists["night"].append(line)
-            elif kind == "id":
-                playlists["ids"].append(line)
+            elif bucket == "talk":
+                for h in shows_for(s):
+                    playlists[f"talk-{h}"].append(line)
             else:
-                playlists["ads"].append(line)
+                playlists[bucket].append(line)
 
+    (MEDIA / "clips").mkdir(parents=True, exist_ok=True)
+    (MEDIA / "clips" / "catalogue.json").write_text(json.dumps(catalogue, indent=1))
+    takes_file.write_text(json.dumps(takes, indent=1))
     out = MEDIA / "playlists"
     out.mkdir(parents=True, exist_ok=True)
     for name, lines in playlists.items():
-        (out / f"clips-{name}.m3u").write_text("\n".join(lines) + "\n")
+        (out / f"clips-{name}.m3u").write_text("\n".join(lines) + "\n" if lines else "")
         print(f"  media/playlists/clips-{name}.m3u: {len(lines)} clips")
-    print(f"voiced {made} clip(s)")
+    # The clip files the playlists use, for tools/deploy.sh: nothing unheard goes to the server.
+    used = sorted({re.search(r"/clips/([^/]+\.mp3)$", l).group(1) for ls in playlists.values() for l in ls})
+    (MEDIA / "clips-on-air.txt").write_text("".join(f"{u}\n" for u in used))
+    print(f"voiced {made} clip(s); {len(catalogue)} made, {passed} in the playlists"
+          + (" (all of them, --all)" if args.all else " (passed on the listening page)"))
 
 
 if __name__ == "__main__":
