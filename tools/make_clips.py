@@ -49,6 +49,7 @@ STANDIN = {
     "TRAFFIC": ("Flo (English (UK))", 200),
     "TOWNSWOMAN": ("Shelley (English (UK))", 175),
     "CLERK": ("Eddy (English (UK))", 170),
+    "NEWS": ("Tessa", 175),
     "JINGLE": ("Good News", 180),
     "BREAKFAST": ("Karen", 195),
     "AFTERNOON": ("Sandy (English (UK))", 180),
@@ -72,6 +73,7 @@ BUCKET = {
     "traffic report": "reports", "weather report": "reports", "town report": "reports",
     "game spotlight": "talk", "host chat": "talk", "caller": "talk",
     "host aside": "talk", "host talk": "talk", "history": "talk",
+    "news item": "news", "news open": "news-open", "news close": "news-close",
 }
 REVIEW = ROOT / "scripts" / "review.json"
 
@@ -213,7 +215,7 @@ def main():
     takes = json.loads(takes_file.read_text()) if takes_file.exists() else {}
     sources = [ROOT / "scripts" / "ids.md"] + sorted(
         p for p in (ROOT / "scripts").glob("*/*.md") if not p.name.startswith("._"))
-    playlists = {"ids": [], "night": [], "ads": [], "reports": []}
+    playlists = {"ids": [], "night": [], "ads": [], "reports": [], "news": [], "news-open": [], "news-close": []}
     playlists.update({f"talk-{h}": [] for h in HOSTED})
     catalogue, made, passed = [], 0, 0
     for src in sources:

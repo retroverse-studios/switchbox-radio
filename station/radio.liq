@@ -96,6 +96,47 @@ station = switch(id="shows", [
   ({ 2h-6h }, test_pattern),     # Test Pattern
 ])
 
+# --- The news, early in each hour of a hosted show -------------------------
+
+# A bulletin: an opening, eight items, a sign-off. The items are shuffled and
+# each is used once before any comes back, so the news sounds new for days.
+news_open = pl("clips-news-open")
+news_items = pl("clips-news")
+news_close = pl("clips-news-close")
+bulletin = rotate(weights=[1, 8, 1], [news_open, news_items, news_close])
+
+# The first song to end in the first quarter of an hour hands over to the news,
+# once an hour, in the hosted shows only. The bulletin runs until its sign-off,
+# or ten clips if there is no sign-off yet.
+news_hour = ref(-1)
+in_news = ref(false)
+news_count = ref(0)
+
+def hosted_hour(h) =
+  (h >= 6 and h < 10) or h >= 12 or h < 2
+end
+
+def news_now() =
+  t = time.local()
+  in_news() or (t.min < 15 and news_hour() != t.hour and hosted_hour(t.hour))
+end
+
+def on_news(m) =
+  h = time.local().hour
+  if news_hour() != h or m["kind"] == "news open" then
+    in_news := true
+    news_count := 0
+    news_hour := h
+  end
+  news_count := news_count() + 1
+  if m["kind"] == "news close" or news_count() >= 10 then
+    in_news := false
+  end
+end
+
+bulletin.on_track(synchronous=true, on_news)
+station = switch(id="news", track_sensitive=true, [(news_now, bulletin), ({ true }, station)])
+
 # If every playlist fails, play the songs at random so the stream never stops.
 station = fallback(track_sensitive=false, [station, music])
 station = crossfade(duration=4., fade_in=1.5, fade_out=2.5, station)
