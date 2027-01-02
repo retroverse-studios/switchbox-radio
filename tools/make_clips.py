@@ -83,7 +83,7 @@ def parse(path):
     text = path.read_text()
     for block in re.split(r"^## ", text, flags=re.M)[1:]:
         head, _, body = block.partition("\n")
-        m = re.match(r"([a-z]+-[a-z0-9]+) · (.+)", head.strip())
+        m = re.match(r"([a-z]+(?:-[a-z0-9]+)+) · (.+)", head.strip())
         if not m:
             continue
         code = re.search(r"```\n(.*?)```", body, re.S)

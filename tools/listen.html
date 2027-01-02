@@ -62,7 +62,9 @@
   const GROUPS = [
     ['Station IDs', k => k === 'station ID'],
     ['Ads and notices', k => ['ad', 'public notice', 'classifieds'].includes(k)],
-    ['News, weather and traffic', k => /report$/.test(k)],
+    ['The news: openings and sign-offs', k => k === 'news open' || k === 'news close'],
+    ['The news: items', k => k === 'news item'],
+    ['Weather, traffic and town reports', k => /report$/.test(k)],
     ['The hosts', k => ['game spotlight', 'host chat', 'caller', 'host aside', 'host talk'].includes(k)],
     ['Atari 2600 history', k => k === 'history'],
   ];
