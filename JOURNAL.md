@@ -82,3 +82,9 @@ A few lines were changed in checking. The Mind the Walls ad no longer borrows a 
 **Nine new songs.** Points & Crossings, the rest of the Fortune Machines (HEXON, ESPERON, SABLON, BIORON, RUNON), Collateral, Cut & Fill and Sparrow 2600 got songs on Third Voice, and `tools/sync_songs.py` put them in the games list. Copying them to the server failed twice over a phone connection, so the server still plays the songs it had.
 
 **Something for every game.** Michael asked that every song and game get something on air. Thirty-nine more scripts, checked against each game's own files: spotlights for every game the hosts had not covered (all eight Fortune Machines, the newest games, Dot & Dash's open world, Stella's Evolution, the Deep Six, B3/S23), asides and a chat for the Workshop's tools, ads from Collateral, Long Haul, Twenty-Seven Fields, the Hands-on AI Lab, Keepers: Junction and the Deep Six, weather from the Choir, the mountain in Points & Crossings and the Hollow in Piton, three town reports and two Keywick traffic reports. Sparrow, Cut & Fill and Twenty-Seven Fields are described as unfinished. They are recorded in stand-in voices and wait on the listening page with the rest.
+
+## 2027-01-02
+
+**Two more songs.** BESTION (Which Animal Are You?) and Last Lamp Down (Mind Your Light) went to Third Voice and onto the server. The station watches its playlists, so they play without a restart. The songs that failed to copy over the phone connection on 2026-12-31 were copied the same day, once Michael was back on his home connection.
+
+**Host talk for both.** Michael said yes to scripts for the two games. Six more in `scripts/talk/batch-06.md`: a spotlight for each, an aside on why a Chinese year can start in February, ads for the Smithy and the Bank on Overhang's road, and the weather in the Bellows. All six are voiced in the stand-in voices and wait on the listening page with the rest: 123 clips, none on air yet.
